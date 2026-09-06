@@ -130,7 +130,9 @@ What happens on every Vercel build (automatic, from `vercel.json`):
    (The new Blob token must be present in the running app.)
 
 ✅ Done! Every image you upload in the admin panel now lives on Vercel
-Blob's CDN with a permanent URL.
+Blob's CDN with a permanent URL. The admin console's header badge shows
+green **"Vercel Blob"** when connected (amber **"Uploads off"** means
+Step 5 is not done yet).
 
 ---
 
@@ -202,9 +204,13 @@ vars are set for **Production**.
 It's normal and only affects the very first request after ~5 minutes
 of no traffic.
 
-**Image upload says "Local upload failed…"**
-→ The Blob store isn't attached: Vercel → Storage → create/attach the
-Blob store → Redeploy (Step 5).
+**Image upload fails with "read-only file system" / `EROFS` / "Uploads off" badge**
+→ The Blob store isn't attached, so uploads have nowhere to live (the
+serverless filesystem is read-only). Fix: Vercel → your project → **Storage**
+→ **Create Database** → **Blob** → connect it to the project (this sets
+`BLOB_READ_WRITE_TOKEN` automatically) → **Deployments → ⋯ → Redeploy**
+(Step 5). The admin console's header badge turns green **"Vercel Blob"**
+when it's fixed; until then you can paste image URLs instead of uploading.
 
 **Admin password not accepted**
 → You set `ADMIN_PASSWORD` but not `NEXT_PUBLIC_ADMIN_PASSWORD`. Set

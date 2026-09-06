@@ -717,3 +717,25 @@ Stage Summary:
 - Admin entrance is now a normal-looking, visible "Admin" link with a lock icon in the footer's last line (right after "All rights reserved") — styled identically to the surrounding footer text in BOTH light and dark modes
 - Clicking it always asks for the password first; the correct password leads to the full admin console where everything is editable
 - Both downloadable source ZIPs (one-mobile-vercel-ready.zip / one-mobile-source-latest.zip) and the live /api/export-source route now ship this change; deployment docs updated to describe the new visible Admin link
+
+---
+Task ID: 20 (main)
+Agent: main
+Task: Make the ONE Direct floating button draggable by hand (mouse + touch) + rebuild the deployable source code
+
+Work Log:
+- ContactDock.tsx REWRITTEN with a full hand-drag system: Pointer Events (mouse/touch/pen) on the gold FAB — pointerdown captures, pointermove beyond 6px threshold = drag (card closes while relocating), pointerup commits; < 6px = tap → card toggles as before
+- Position state {x,y} clamped inside viewport (8px margins; bottom edge always ≥76px so the button never hides under the z-50 BottomNav); parked spot PERSISTS in localStorage "contact-dock-pos" across visits; resize re-clamps; default = classic bottom-24 right-6 (SSR-stable via bottom/right classes until mount)
+- Drag-vs-tap disambiguation: time-boxed ghost-click suppression (350ms window) — desktop's after-drag click is swallowed, touch (which fires no click after a drag) can never have its next real tap eaten (suppression expires)
+- Card placement now ANCHORED TO THE PARKED BUTTON: above when the button is in the lower half, below otherwise, horizontally centered on it, clamped in-viewport; when the card is too tall to clear the button vertically it parks BESIDE it on wide screens (left first, then right) — verified no-overlap at mid-screen park; narrow screens fall back to the clamped vertical spot (card's own X closes it)
+- affordances: cursor-grab / active:cursor-grabbing, touch-action:none (no page scroll mid-drag), gold ring + scale while dragging, title/aria "Drag to move"
+- Offers ribbon collision FIXED: when the card opens, body gets .contact-dock-open → .offers-ribbon fades out (globals.css contact-dock-marker-v2) and its pointer-events-auto subtree is pointer-events:none so the invisible ribbon can never block the card's close button (was a real hit-test bug — verified via elementsFromPoint before/after); ribbon fades back on close
+- CRITICAL RESTORE: src/app/api/upload/route.ts was found DELETED from the working tree again (git status D, api dir mtime 10:04) — restored via git restore; upload API re-verified alive (401 no-pw / 400 no-file); no cron/watcher processes found; ZIP rebuilt with the route present
+- BROWSER QA (agent-browser, desktop 1280 + mobile 390): real mouse drag (1208,656 → 576,276 ✓ saved ✓ ghost-click suppressed ✓); card placement below/side/above all correct with 14px gap and zero overlap; tiny 3px move = tap (card opens, button unmoved); touch-drag simulation on mobile → clamped (118,720), card opens above (8,146,374×560) fits 390px; reload → parked spot restored; resize re-clamps
+- VLM verdicts: dark "premium glassmorphism, no overlap"; light "premium high-contrast, top-right corner clear, no glitches" (ribbon fix confirmed visually)
+- bun run lint clean; dev.log clean; zero browser console/page errors; localStorage cleaned back to default state
+
+Stage Summary:
+- ONE Direct button is now freely movable by hand on desktop and mobile; the spot is remembered; taps still open the contact card; the card always opens beside/above/below the parked button without covering it or fighting the offers ribbon
+- Deployable source ZIPs rebuilt with everything: download/one-mobile-vercel-ready.zip + one-mobile-source-latest.zip (232 files, integrity OK, upload route + draggable ContactDock + ribbon CSS verified inside); README feature bullet updated ("draggable by hand")
+- Upload route restored to disk after a second mysterious deletion — worth re-checking this file after any restart/export

@@ -18,7 +18,7 @@ import {
   ChevronUp, ChevronDown,
   Package, Video, Image, Clock, Tag, MapPin, Layers, HelpCircle, MessageSquare,
   CreditCard, Palette, Phone, Globe, Boxes, FileText, Check, CheckCircle2, Upload, Loader2,
-  GripVertical, RotateCcw, Mail, MessageCircle,
+  GripVertical, RotateCcw, Mail, MessageCircle, Cloud, CloudOff, HardDrive,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
@@ -35,6 +35,79 @@ import { CSS } from "@dnd-kit/utilities";
 // ─── Auth ───────────────────────────────────────────────────────────
 const ADMIN_PASSWORD = process.env.NEXT_PUBLIC_ADMIN_PASSWORD || "onemobile2026";
 const SESSION_KEY = "hey-admin";
+
+// ─── Upload storage status (Vercel Blob vs local disk) ──────────────
+// GET /api/upload reports where uploads go. When the disk is read-only
+// (serverless without BLOB_READ_WRITE_TOKEN) the console shows a warning
+// badge and every image field explains the fix — BEFORE any upload fails.
+type UploadStatus = {
+  storage: "blob" | "local";
+  writable: boolean;
+  serverless: boolean;
+  fix: string | null;
+};
+
+let uploadStatusCache: UploadStatus | null = null;
+let uploadStatusPromise: Promise<UploadStatus | null> | null = null;
+
+function fetchUploadStatus(): Promise<UploadStatus | null> {
+  if (uploadStatusCache) return Promise.resolve(uploadStatusCache);
+  if (!uploadStatusPromise) {
+    uploadStatusPromise = fetch(`/api/upload?pw=${ADMIN_PASSWORD}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j: UploadStatus | null) => {
+        if (j) uploadStatusCache = j;
+        return j;
+      })
+      .catch(() => null);
+  }
+  return uploadStatusPromise;
+}
+
+function useUploadStatus(): UploadStatus | null {
+  const [status, setStatus] = useState<UploadStatus | null>(uploadStatusCache);
+  useEffect(() => {
+    if (uploadStatusCache) return;
+    let alive = true;
+    fetchUploadStatus().then((s) => { if (alive && s) setStatus(s); });
+    return () => { alive = false; };
+  }, []);
+  return status;
+}
+
+/** Compact pill in the console header: where do uploads go? */
+function StorageBadge() {
+  const status = useUploadStatus();
+  if (!status) return null;
+  if (status.storage === "blob") {
+    return (
+      <span
+        title="Uploads are stored in Vercel Blob (CDN) — permanent public URLs."
+        className="hidden items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 font-mono text-[0.5rem] uppercase tracking-[0.2em] text-emerald-400 sm:inline-flex"
+      >
+        <Cloud className="h-3 w-3" aria-hidden /> Vercel Blob
+      </span>
+    );
+  }
+  if (!status.writable) {
+    return (
+      <span
+        title={status.fix ?? "Connect a Vercel Blob store to enable uploads."}
+        className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/40 bg-amber-500/10 px-2.5 py-1 font-mono text-[0.5rem] uppercase tracking-[0.2em] text-amber-400"
+      >
+        <CloudOff className="h-3 w-3" aria-hidden /> Uploads off
+      </span>
+    );
+  }
+  return (
+    <span
+      title="Uploads are saved to this server's disk (public/uploads) — development / self-hosting mode."
+      className="hidden items-center gap-1.5 rounded-full border border-border bg-card/40 px-2.5 py-1 font-mono text-[0.5rem] uppercase tracking-[0.2em] text-muted-foreground sm:inline-flex"
+    >
+      <HardDrive className="h-3 w-3" aria-hidden /> Local disk
+    </span>
+  );
+}
 
 // ─── Types ──────────────────────────────────────────────────────────
 type EntitySlug =
@@ -479,6 +552,7 @@ function Dashboard({ onClose, onLogout }: { onClose: () => void; onLogout: () =>
           </div>
         </div>
         <div className="flex items-center gap-2">
+          <StorageBadge />
           <button onClick={onLogout} className="rounded-md border border-border px-3 py-1.5 font-mono text-[0.55rem] uppercase tracking-[0.25em] text-muted-foreground hover:border-red-500/40 hover:text-red-400">Sign out</button>
           <button onClick={onClose} className="flex h-8 w-8 items-center justify-center rounded-md border border-border text-muted-foreground hover:border-bronze/40 hover:text-bronze"><X className="h-4 w-4" /></button>
         </div>
@@ -1214,6 +1288,9 @@ function EditForm({ def, values, isNew, saving, onChange, onCancel, onSave }: {
 // ─── Image upload field — mobile friendly with big preview ─────────
 function ImageUploadField({ value, onChange }: { value: string; onChange: (val: string) => void }) {
   const [uploading, setUploading] = useState(false);
+  const storage = useUploadStatus();
+
+  const uploadsDisabled = Boolean(storage && storage.storage === "local" && !storage.writable);
 
   const handleUpload = async (file: File) => {
     setUploading(true);
@@ -1262,10 +1339,14 @@ function ImageUploadField({ value, onChange }: { value: string; onChange: (val: 
           type="text"
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          placeholder="Paste image URL…"
+          placeholder={uploadsDisabled ? "Paste image URL — file upload is off on this server…" : "Paste image URL…"}
           className="flex-1 rounded-xl border border-border bg-card/40 px-4 py-3 text-sm text-foreground outline-none focus:border-bronze/50"
         />
-        <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-bronze/40 bg-bronze/10 px-4 py-3 text-sm font-medium text-bronze active:scale-95 hover:bg-bronze/20">
+        <label className={`flex cursor-pointer items-center gap-2 rounded-xl border px-4 py-3 text-sm font-medium active:scale-95 ${
+          uploadsDisabled
+            ? "border-border bg-card/20 text-muted-foreground/50"
+            : "border-bronze/40 bg-bronze/10 text-bronze hover:bg-bronze/20"
+        }`}>
           {uploading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}
           {uploading ? "Uploading…" : "Upload"}
           <input
@@ -1280,6 +1361,19 @@ function ImageUploadField({ value, onChange }: { value: string; onChange: (val: 
           />
         </label>
       </div>
+
+      {/* Storage warning — uploads can't be saved on this server */}
+      {uploadsDisabled && (
+        <p className="flex items-start gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2.5 text-xs leading-relaxed text-amber-400">
+          <CloudOff className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
+          <span>
+            File upload is disabled — the server's disk is read-only and Vercel Blob is not
+            connected. Paste an image URL instead, or connect a Blob store
+            (Vercel → Storage → Create Database → Blob → Redeploy). Hover the
+            "Uploads off" badge in the console header for details.
+          </span>
+        </p>
+      )}
     </div>
   );
 }

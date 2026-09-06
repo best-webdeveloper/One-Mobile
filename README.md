@@ -23,7 +23,9 @@ admin panel that can edit *everything* on the site — no code needed.
 - **Gallery, videos, offers, FAQ, testimonials, timeline, stats** — all
   database-driven and admin-editable
 - **Image uploads** from the admin panel (auto WebP compression;
-  Vercel Blob in production, local disk in dev)
+  Vercel Blob in production, local disk in dev) — the admin console shows
+  a storage badge ("Vercel Blob" / "Local disk" / "Uploads off") so an
+  unconnected Blob store is visible **before** the first upload fails
 - **Admin link in the footer** — a normal, visible "Admin" writing
   (with a lock icon) in the footer's last line; clicking it always
   asks for the password, then opens the full admin console
