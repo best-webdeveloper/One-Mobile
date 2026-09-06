@@ -1,0 +1,62 @@
+[
+  {
+    "id": "one00001000mobile00000000",
+    "name": "Selam T.",
+    "role": "Bole Resident",
+    "quote": "Traded my iPhone 13 Pro for a Pro Max in one visit. Fair valuation, zero stress.",
+    "rating": 5,
+    "avatar": null,
+    "location": "Bole, Addis Ababa",
+    "productPurchased": "iPhone 13 Pro Max",
+    "verified": true,
+    "date": null,
+    "order": 1,
+    "createdAt": "2026-08-28T00:00:00.000Z",
+    "updatedAt": "2026-08-28T00:00:00.000Z"
+  },
+  {
+    "id": "one00001001mobile00000000",
+    "name": "Dawit A.",
+    "role": "Designer",
+    "quote": "The weekly price posts mean I always know the real price before I walk in. That's rare here.",
+    "rating": 5,
+    "avatar": null,
+    "location": "Addis Ababa",
+    "productPurchased": "Galaxy S24 Ultra",
+    "verified": true,
+    "date": null,
+    "order": 2,
+    "createdAt": "2026-08-28T00:00:00.000Z",
+    "updatedAt": "2026-08-28T00:00:00.000Z"
+  },
+  {
+    "id": "one00001002mobile00000000",
+    "name": "Hanna M.",
+    "role": "Content Creator",
+    "quote": "Found them on TikTok, exchanged my phone the same week. The store is easy to find near Edna Mall.",
+    "rating": 5,
+    "avatar": null,
+    "location": "Bole Medhanialem",
+    "productPurchased": "iPhone 16",
+    "verified": true,
+    "date": null,
+    "order": 3,
+    "createdAt": "2026-08-28T00:00:00.000Z",
+    "updatedAt": "2026-08-28T00:00:00.000Z"
+  },
+  {
+    "id": "one00001003mobile00000000",
+    "name": "Yonas K.",
+    "role": "Gamer",
+    "quote": "Picked up a PS5 and they let me inspect everything in-store. Genuinely trusted.",
+    "rating": 5,
+    "avatar": null,
+    "location": "Addis Ababa",
+    "productPurchased": "PlayStation 5",
+    "verified": true,
+    "date": null,
+    "order": 4,
+    "createdAt": "2026-08-28T00:00:00.000Z",
+    "updatedAt": "2026-08-28T00:00:00.000Z"
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "installCommand": "bun install",
+  "buildCommand": "npx prisma generate --schema prisma/schema.prisma && DATABASE_URL=\"${DIRECT_DATABASE_URL:-$DATABASE_URL}\" npx prisma db push --schema prisma/schema.prisma && node prisma/seed.mjs && next build",
+  "github": {
+    "silent": true
+  },
+  "functions": {
+    "src/app/api/upload/route.ts": {
+      "maxDuration": 60
+    },
+    "src/app/api/export-source/route.ts": {
+      "maxDuration": 60
+    },
+    "src/app/api/img/route.ts": {
+      "maxDuration": 30
+    }
+  }
+}

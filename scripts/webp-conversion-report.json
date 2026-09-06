@@ -1,0 +1,202 @@
+{
+  "generatedAt": "2026-08-28T15:52:40.694Z",
+  "minSaving": 0.15,
+  "summary": [
+    {
+      "dir": "products",
+      "files": 3,
+      "converted": 3,
+      "bytesBefore": 175422,
+      "bytesAfter": 103868,
+      "bytesSaved": 71554
+    },
+    {
+      "dir": "gallery",
+      "files": 5,
+      "converted": 5,
+      "bytesBefore": 691397,
+      "bytesAfter": 429544,
+      "bytesSaved": 261853
+    },
+    {
+      "dir": "videos",
+      "files": 5,
+      "converted": 5,
+      "bytesBefore": 497346,
+      "bytesAfter": 289732,
+      "bytesSaved": 207614
+    },
+    {
+      "dir": "brand",
+      "files": 1,
+      "converted": 1,
+      "bytesBefore": 5597,
+      "bytesAfter": 2186,
+      "bytesSaved": 3411
+    }
+  ],
+  "total": {
+    "files": 14,
+    "replaced": 14,
+    "bytesBefore": 1369762,
+    "bytesAfter": 825330
+  },
+  "replacements": [
+    {
+      "from": "/uploads/products/iphone-13-pro.jpg",
+      "to": "/uploads/products/iphone-13-pro.webp",
+      "origSize": 66426,
+      "webpSize": 20898
+    },
+    {
+      "from": "/uploads/products/iphone-16.jpg",
+      "to": "/uploads/products/iphone-16.webp",
+      "origSize": 20090,
+      "webpSize": 15244
+    },
+    {
+      "from": "/uploads/products/sumsung-s26-ultra.jpg",
+      "to": "/uploads/products/sumsung-s26-ultra.webp",
+      "origSize": 88906,
+      "webpSize": 67726
+    },
+    {
+      "from": "/uploads/gallery/gallery-1.jpg",
+      "to": "/uploads/gallery/gallery-1.webp",
+      "origSize": 198922,
+      "webpSize": 139812
+    },
+    {
+      "from": "/uploads/gallery/gallery-2.jpg",
+      "to": "/uploads/gallery/gallery-2.webp",
+      "origSize": 114327,
+      "webpSize": 58642
+    },
+    {
+      "from": "/uploads/gallery/gallery-3.jpg",
+      "to": "/uploads/gallery/gallery-3.webp",
+      "origSize": 134028,
+      "webpSize": 89524
+    },
+    {
+      "from": "/uploads/gallery/gallery-4.jpg",
+      "to": "/uploads/gallery/gallery-4.webp",
+      "origSize": 127241,
+      "webpSize": 75948
+    },
+    {
+      "from": "/uploads/gallery/gallery-5.jpg",
+      "to": "/uploads/gallery/gallery-5.webp",
+      "origSize": 116879,
+      "webpSize": 65618
+    },
+    {
+      "from": "/uploads/videos/video-1.jpg",
+      "to": "/uploads/videos/video-1.webp",
+      "origSize": 128896,
+      "webpSize": 63348
+    },
+    {
+      "from": "/uploads/videos/video-2.jpg",
+      "to": "/uploads/videos/video-2.webp",
+      "origSize": 116879,
+      "webpSize": 65618
+    },
+    {
+      "from": "/uploads/videos/video-3.jpg",
+      "to": "/uploads/videos/video-3.webp",
+      "origSize": 115852,
+      "webpSize": 61036
+    },
+    {
+      "from": "/uploads/videos/video-4.jpg",
+      "to": "/uploads/videos/video-4.webp",
+      "origSize": 63951,
+      "webpSize": 46090
+    },
+    {
+      "from": "/uploads/videos/video-5.jpg",
+      "to": "/uploads/videos/video-5.webp",
+      "origSize": 71768,
+      "webpSize": 53640
+    },
+    {
+      "from": "/uploads/brand/one-logo-dark.png",
+      "to": "/uploads/brand/one-logo-dark.webp",
+      "origSize": 5597,
+      "webpSize": 2186
+    }
+  ],
+  "decisions": [
+    {
+      "file": "/products/iphone-13-pro.jpg",
+      "decision": "replaced",
+      "reason": "webp is 68.5% smaller and validates"
+    },
+    {
+      "file": "/products/iphone-16.jpg",
+      "decision": "replaced",
+      "reason": "webp is 24.1% smaller and validates"
+    },
+    {
+      "file": "/products/sumsung-s26-ultra.jpg",
+      "decision": "replaced",
+      "reason": "webp is 23.8% smaller and validates"
+    },
+    {
+      "file": "/gallery/gallery-1.jpg",
+      "decision": "replaced",
+      "reason": "webp is 29.7% smaller and validates"
+    },
+    {
+      "file": "/gallery/gallery-2.jpg",
+      "decision": "replaced",
+      "reason": "webp is 48.7% smaller and validates"
+    },
+    {
+      "file": "/gallery/gallery-3.jpg",
+      "decision": "replaced",
+      "reason": "webp is 33.2% smaller and validates"
+    },
+    {
+      "file": "/gallery/gallery-4.jpg",
+      "decision": "replaced",
+      "reason": "webp is 40.3% smaller and validates"
+    },
+    {
+      "file": "/gallery/gallery-5.jpg",
+      "decision": "replaced",
+      "reason": "webp is 43.9% smaller and validates"
+    },
+    {
+      "file": "/videos/video-1.jpg",
+      "decision": "replaced",
+      "reason": "webp is 50.9% smaller and validates"
+    },
+    {
+      "file": "/videos/video-2.jpg",
+      "decision": "replaced",
+      "reason": "webp is 43.9% smaller and validates"
+    },
+    {
+      "file": "/videos/video-3.jpg",
+      "decision": "replaced",
+      "reason": "webp is 47.3% smaller and validates"
+    },
+    {
+      "file": "/videos/video-4.jpg",
+      "decision": "replaced",
+      "reason": "webp is 27.9% smaller and validates"
+    },
+    {
+      "file": "/videos/video-5.jpg",
+      "decision": "replaced",
+      "reason": "webp is 25.3% smaller and validates"
+    },
+    {
+      "file": "/brand/one-logo-dark.png",
+      "decision": "replaced",
+      "reason": "webp is 60.9% smaller and validates"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+[
+  {
+    "id": "one00000500mobile00000000",
+    "year": "The Storefront",
+    "title": "Alemnesh Plaza, Bole Medhanialem",
+    "description": "ONE Mobile opens inside Bole's best-known phone-market hub — in front of Bole High School, near Edna Mall — anchoring the brand to one trusted address.",
+    "highlight": "One address · Bole Medhanialem",
+    "icon": "store",
+    "imageUrl": null,
+    "stats": null,
+    "order": 1,
+    "createdAt": "2026-08-28T00:00:00.000Z",
+    "updatedAt": "2026-08-28T00:00:00.000Z"
+  },
+  {
+    "id": "one00000501mobile00000000",
+    "year": "Transparency",
+    "title": "Weekly Price Updates Go Public",
+    "description": "While most shops quote prices only on inquiry, ONE Mobile starts publishing fresh weekly price lists across Facebook and Instagram — transparency becomes the brand's signature.",
+    "highlight": "Public weekly pricing",
+    "icon": "tag",
+    "imageUrl": null,
+    "stats": null,
+    "order": 2,
+    "createdAt": "2026-08-28T00:00:00.000Z",
+    "updatedAt": "2026-08-28T00:00:00.000Z"
+  },
+  {
+    "id": "one00000502mobile00000000",
+    "year": "The Engine",
+    "title": "TikTok Takes Off",
+    "description": "Short-form video turns ONE Mobile into a national discovery surface — 255K followers and more than 1.6 million likes on @onemobile77.",
+    "highlight": "255K followers · 1.6M+ likes",
+    "icon": "video",
+    "imageUrl": null,
+    "stats": null,
+    "order": 3,
+    "createdAt": "2026-08-28T00:00:00.000Z",
+    "updatedAt": "2026-08-28T00:00:00.000Z"
+  },
+  {
+    "id": "one00000503mobile00000000",
+    "year": "Today",
+    "title": "100% Trusted — 313K+ Strong",
+    "description": "A coordinated four-platform presence across TikTok, Instagram, Facebook, and YouTube — a content-driven retail operation that publishes, persuades, and transacts.",
+    "highlight": "313K+ combined followers",
+    "icon": "award",
+    "imageUrl": null,
+    "stats": null,
+    "order": 4,
+    "createdAt": "2026-08-28T00:00:00.000Z",
+    "updatedAt": "2026-08-28T00:00:00.000Z"
+  }
+]

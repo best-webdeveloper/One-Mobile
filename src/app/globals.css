@@ -1,0 +1,2864 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-hanken);
+  --font-display: var(--font-playfair);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  /* Brand tokens (legacy names, now the MAISON OR & ARGENT precious-metal system) */
+  --color-obsidian: var(--obsidian);
+  --color-ivory: var(--ivory);
+  --color-bronze: var(--bronze);
+  --color-bronze-soft: var(--bronze-soft);
+  --color-stone: var(--stone);
+  /* Metal spectrum — gold / champagne / amber / copper / bronze */
+  --color-gold: var(--gold);
+  --color-gold-bright: var(--gold-bright);
+  --color-amber: var(--amber);
+  --color-copper: var(--copper);
+  --color-champagne: var(--champagne);
+  /* Precious metals — silver / platinum / rose gold */
+  --color-silver: var(--silver);
+  --color-platinum: var(--platinum);
+  --color-rose-gold: var(--rose-gold);
+  /* Jewel accents — emerald / ruby / rose-gold / sage / plum full-voice companions */
+  --color-jewel-emerald: var(--jewel-emerald);
+  --color-jewel-garnet: var(--jewel-garnet);
+  --color-jewel-rose: var(--jewel-rose);
+  --color-jewel-teal: var(--jewel-teal);
+  --color-jewel-plum: var(--jewel-plum);
+  /* Extended jewel & earth palette — ruby / burgundy / crimson / coral /
+     terracotta / emerald / forest / olive / sage / mint / peach / blush /
+     plum / magenta */
+  --color-ruby: var(--ruby);
+  --color-burgundy: var(--burgundy);
+  --color-crimson: var(--crimson);
+  --color-coral: var(--coral);
+  --color-terracotta: var(--terracotta);
+  --color-emerald: var(--emerald);
+  --color-forest: var(--forest);
+  --color-olive: var(--olive);
+  --color-sage: var(--sage);
+  --color-mint: var(--mint);
+  --color-peach: var(--peach);
+  --color-blush: var(--blush);
+  --color-plum: var(--plum);
+  --color-magenta: var(--magenta);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.75rem;
+  /* MAISON OR & ARGENT dark — espresso-charcoal ground + ivory ink +
+     one high-chroma champagne-gold voice with a true polished-silver
+     companion. Jewels muted to whisper tints: premium, never loud. */
+  --background: oklch(0.14 0.014 55);
+  --foreground: oklch(0.96 0.012 80);
+  --card: oklch(0.19 0.016 55);
+  --card-foreground: oklch(0.96 0.012 80);
+  --popover: oklch(0.18 0.016 55);
+  --popover-foreground: oklch(0.96 0.012 80);
+  --primary: oklch(0.83 0.16 85);
+  --primary-foreground: oklch(0.16 0.02 55);
+  --secondary: oklch(0.24 0.018 55);
+  --secondary-foreground: oklch(0.96 0.012 80);
+  --muted: oklch(0.24 0.018 55);
+  --muted-foreground: oklch(0.72 0.028 75);
+  --accent: oklch(0.83 0.16 85);
+  --accent-foreground: oklch(0.16 0.02 55);
+  --destructive: oklch(0.62 0.2 25);
+  --border: oklch(0.93 0.05 80 / 14%);
+  --input: oklch(0.93 0.05 80 / 16%);
+  --ring: oklch(0.83 0.16 85 / 70%);
+  --chart-1: oklch(0.83 0.17 85);
+  --chart-2: oklch(0.75 0.17 155);
+  --chart-3: oklch(0.65 0.22 22);
+  --chart-4: oklch(0.68 0.16 42);
+  --chart-5: oklch(0.64 0.19 345);
+  --sidebar: oklch(0.17 0.016 55);
+  --sidebar-foreground: oklch(0.96 0.012 80);
+  --sidebar-primary: oklch(0.83 0.17 85);
+  --sidebar-primary-foreground: oklch(0.16 0.02 55);
+  --sidebar-accent: oklch(0.24 0.018 55);
+  --sidebar-accent-foreground: oklch(0.96 0.012 80);
+  --sidebar-border: oklch(0.93 0.05 80 / 14%);
+  --sidebar-ring: oklch(0.83 0.17 85 / 70%);
+  /* Brand — theme-aware so text/surfaces swap correctly */
+  --obsidian: oklch(0.14 0.014 55);
+  --ivory: oklch(0.96 0.012 80);
+  --bronze: oklch(0.72 0.13 55);
+  --bronze-soft: oklch(0.87 0.06 70);
+  --stone: oklch(0.5 0.025 55);
+  /* ── Precious-metal system — champagne→gold→amber→bronze→copper warm
+     spectrum over espresso-charcoal, with a true cool polished silver
+     as the counter-voice. High-graphics metal, never confetti. ── */
+  --gold: oklch(0.83 0.16 85);
+  --gold-bright: oklch(0.94 0.1 92);
+  --amber: oklch(0.8 0.15 70);
+  --copper: oklch(0.66 0.14 45);
+  --champagne: oklch(0.92 0.07 82);
+  /* Precious metals */
+  --silver: oklch(0.88 0.012 250);
+  --platinum: oklch(0.94 0.02 75);
+  --rose-gold: oklch(0.74 0.09 35);
+  /* Jewel accents — whisper-level precious tints (barely-there companions) */
+  --jewel-emerald: oklch(0.72 0.055 155);
+  --jewel-garnet: oklch(0.62 0.075 22);
+  --jewel-rose: oklch(0.74 0.045 30);
+  --jewel-teal: oklch(0.7 0.045 172);
+  --jewel-plum: oklch(0.62 0.055 345);
+  /* Extended palette — refined muted tints, same family discipline */
+  --ruby: oklch(0.62 0.09 15);
+  --burgundy: oklch(0.45 0.07 0);
+  --crimson: oklch(0.58 0.09 27);
+  --coral: oklch(0.75 0.07 45);
+  --terracotta: oklch(0.64 0.07 38);
+  --emerald: oklch(0.72 0.055 155);
+  --forest: oklch(0.54 0.06 145);
+  --olive: oklch(0.62 0.05 115);
+  --sage: oklch(0.72 0.04 125);
+  --mint: oklch(0.8 0.05 150);
+  --peach: oklch(0.84 0.06 62);
+  --blush: oklch(0.81 0.05 25);
+  --plum: oklch(0.6 0.06 345);
+  --magenta: oklch(0.64 0.07 330);
+  /* Ambient radiance — champagne-gold hairline for card edges */
+  --gold-hairline: oklch(0.84 0.13 85 / 68%);
+  /* Brand gradients — pure metal duotones (champagne→gold→bronze / silver→gold) */
+  --gradient-hero: linear-gradient(115deg,
+    oklch(0.96 0.04 92) 0%,
+    oklch(0.86 0.15 82) 38%,
+    oklch(0.72 0.14 62) 72%,
+    oklch(0.62 0.11 48) 100%);
+  --gradient-cta: linear-gradient(115deg,
+    oklch(0.9 0.14 84) 0%,
+    oklch(0.76 0.15 66) 55%,
+    oklch(0.64 0.12 50) 100%);
+  --gradient-emerald-gold: linear-gradient(115deg,
+    oklch(0.93 0.012 250) 0%,
+    oklch(0.87 0.1 84) 52%,
+    oklch(0.7 0.12 60) 100%);
+  --gradient-plum-rose: linear-gradient(115deg,
+    oklch(0.92 0.06 82) 0%,
+    oklch(0.8 0.08 45) 52%,
+    oklch(0.92 0.04 88) 100%);
+  /* Surfaces — TRANSLUCENT VEILS over the starlight headliner.
+     The html base supplies the opaque ground; these carry alpha so the
+     fiber-optic ceiling glows through while textures stay legible. */
+  --surface-bg: oklch(0.14 0.014 55 / 0.62);
+  --surface-card: oklch(0.19 0.016 55 / 0.72);
+  --surface-overlay: oklch(0.18 0.016 55);
+  --text-primary: oklch(0.96 0.012 80);
+  --text-muted: oklch(0.72 0.028 75);
+  --border-soft: oklch(0.93 0.05 80 / 13%);
+  --grain-opacity: 0.025;
+}
+
+/* ─── Light theme ────────────────────────────────────────────────
+   MAISON OR & ARGENT light — warm ivory ground + espresso ink +
+   deep gold accent, silver companion. All colors AA-tuned. */
+.light {
+  --background: oklch(0.965 0.014 80);
+  --foreground: oklch(0.21 0.028 55);
+  --card: oklch(0.985 0.008 80);
+  --card-foreground: oklch(0.21 0.028 55);
+  --popover: oklch(0.985 0.008 80);
+  --popover-foreground: oklch(0.21 0.028 55);
+  --primary: oklch(0.52 0.15 82);
+  --primary-foreground: oklch(0.985 0.008 80);
+  --secondary: oklch(0.93 0.016 78);
+  --secondary-foreground: oklch(0.21 0.028 55);
+  --muted: oklch(0.93 0.016 78);
+  --muted-foreground: oklch(0.37 0.032 58);
+  --accent: oklch(0.52 0.15 82);
+  --accent-foreground: oklch(0.985 0.008 80);
+  --destructive: oklch(0.5 0.2 25);
+  --border: oklch(0.23 0.025 55 / 16%);
+  --input: oklch(0.23 0.025 55 / 10%);
+  --ring: oklch(0.52 0.15 82 / 55%);
+  --chart-1: oklch(0.52 0.15 82);
+  --chart-2: oklch(0.48 0.06 150);
+  --chart-3: oklch(0.5 0.08 20);
+  --chart-4: oklch(0.5 0.06 40);
+  --chart-5: oklch(0.48 0.06 345);
+  --sidebar: oklch(0.95 0.016 78);
+  --sidebar-foreground: oklch(0.21 0.028 55);
+  --sidebar-primary: oklch(0.52 0.15 82);
+  --sidebar-primary-foreground: oklch(0.985 0.008 80);
+  --sidebar-accent: oklch(0.93 0.016 78);
+  --sidebar-accent-foreground: oklch(0.23 0.025 55);
+  --sidebar-border: oklch(0.23 0.025 55 / 16%);
+  --sidebar-ring: oklch(0.52 0.15 82 / 55%);
+  /* Brand tokens in light mode:
+     - --obsidian stays dark (used for dark text + dark accents)
+     - --ivory stays LIGHT so text-ivory renders as dark ink text (CRITICAL:
+       text-ivory is used for 310+ headings/body texts across the site.
+       If we made it white here, all text would be invisible on light bg.) */
+  --obsidian: oklch(0.21 0.028 55);
+  --ivory: oklch(0.21 0.028 55);
+  --bronze: oklch(0.48 0.12 50);
+  --bronze-soft: oklch(0.52 0.06 60);
+  --stone: oklch(0.5 0.02 60);
+  /* Precious-metal system — deep AA golds and silvers for light ground */
+  --gold: oklch(0.5 0.15 82);
+  --gold-bright: oklch(0.55 0.14 88);
+  --amber: oklch(0.52 0.13 68);
+  --copper: oklch(0.46 0.12 40);
+  --champagne: oklch(0.56 0.09 78);
+  /* Precious metals */
+  --silver: oklch(0.44 0.015 250);
+  --platinum: oklch(0.4 0.02 75);
+  --rose-gold: oklch(0.48 0.1 35);
+  /* Jewel accents — deepened, full-voice for light backgrounds */
+  --jewel-emerald: oklch(0.44 0.11 152);
+  --jewel-garnet: oklch(0.45 0.12 22);
+  --jewel-rose: oklch(0.47 0.1 30);
+  --jewel-teal: oklch(0.43 0.09 172);
+  --jewel-plum: oklch(0.43 0.1 345);
+  /* Extended palette — deepened tints for light backgrounds */
+  --ruby: oklch(0.44 0.12 15);
+  --burgundy: oklch(0.38 0.09 5);
+  --crimson: oklch(0.43 0.11 27);
+  --coral: oklch(0.5 0.12 45);
+  --terracotta: oklch(0.46 0.11 38);
+  --emerald: oklch(0.44 0.11 152);
+  --forest: oklch(0.4 0.08 148);
+  --olive: oklch(0.44 0.05 115);
+  --sage: oklch(0.44 0.07 125);
+  --mint: oklch(0.46 0.1 155);
+  --peach: oklch(0.52 0.1 62);
+  --blush: oklch(0.5 0.09 25);
+  --plum: oklch(0.43 0.1 345);
+  --magenta: oklch(0.45 0.12 330);
+  --gold-hairline: oklch(0.52 0.15 82 / 52%);
+  /* Brand gradients — deep metal duotone variants for light mode */
+  --gradient-hero: linear-gradient(115deg,
+    oklch(0.6 0.14 88) 0%,
+    oklch(0.52 0.15 78) 38%,
+    oklch(0.44 0.12 58) 72%,
+    oklch(0.4 0.1 48) 100%);
+  --gradient-cta: linear-gradient(115deg,
+    oklch(0.56 0.14 82) 0%,
+    oklch(0.48 0.13 62) 55%,
+    oklch(0.42 0.11 48) 100%);
+  --gradient-emerald-gold: linear-gradient(115deg,
+    oklch(0.46 0.015 250) 0%,
+    oklch(0.52 0.13 82) 52%,
+    oklch(0.44 0.11 60) 100%);
+  --gradient-plum-rose: linear-gradient(115deg,
+    oklch(0.58 0.09 78) 0%,
+    oklch(0.5 0.09 40) 52%,
+    oklch(0.58 0.08 82) 100%);
+  /* Surfaces */
+  --surface-bg: oklch(0.965 0.014 80 / 0.82);
+  --surface-card: oklch(0.985 0.008 80 / 0.86);
+  --surface-overlay: oklch(0.95 0.016 78);
+  --text-primary: oklch(0.23 0.025 55);
+  --text-muted: oklch(0.4 0.03 58);
+  --border-soft: oklch(0.23 0.025 55 / 14%);
+  --grain-opacity: 0.012;
+}
+
+/* ── DiagonalImageFlow gallery scrim (top-level, see note in utilities) ──
+   Theme-aware halo behind the floating gallery typography. Dark mode:
+   fully transparent (images already dimmed, text has deep shadows).
+   Light mode: soft ivory halo separating the headline from the
+   bright imagery for WCAG-friendly contrast. Pure radial gradient —
+   no filters, GPU-cheap. */
+.gallery-scrim {
+  background: transparent;
+}
+.light .gallery-scrim {
+  background:
+    radial-gradient(closest-side at 50% 50%,
+      oklch(0.99 0.008 80 / 0.92) 0%,
+      oklch(0.98 0.012 78 / 0.78) 42%,
+      oklch(0.97 0.018 76 / 0.35) 62%,
+      transparent 78%);
+}
+
+/* Text helper for bronze-soft (warm pearl-silver) */
+@layer utilities {
+  .text-bronze-soft { color: var(--bronze-soft); }
+  .bg-bronze-soft { background-color: var(--bronze-soft); }
+
+  /* Hide individual floating trigger buttons — replaced by UtilityDock FAB.
+     The panels themselves still render; only the persistent trigger buttons are hidden. */
+  .hide-on-dock { display: none !important; }
+
+  /* Hide Google Translate's default top bar and badge — we use our own dropdown */
+  .goog-te-banner-frame { display: none !important; }
+  .goog-te-balloon-frame { display: none !important; }
+  #goog-gt-tt { display: none !important; }
+  .goog-te-gadget { font-size: 0 !important; }
+  .goog-te-gadget .goog-te-combo { display: none !important; }
+  body { top: 0 !important; }
+  .skiptranslate { display: none !important; }
+  iframe.goog-te-banner-frame { display: none !important; }
+
+  /* ── Inline editor affordances ──
+     True in-place editing: every [contenteditable] inside .hey-editable
+     shows a dashed gold outline on focus and a placeholder when empty. */
+  .hey-editable:focus {
+    outline: 1px dashed oklch(0.82 0.17 85 / 0.8);
+    outline-offset: 4px;
+  }
+  .hey-editable[data-placeholder]:empty::before {
+    content: attr(data-placeholder);
+    color: oklch(0.5 0.03 60);
+    font-style: italic;
+    pointer-events: none;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    /* The starlight headliner canvas (z-index: -10) paints directly on
+       top of this base color — every other element paints above it, so
+       the fiber-optic stars always sit BEHIND the writing. */
+    background: var(--background);
+  }
+  body {
+    /* Transparent — the page ground is the html base color above. */
+    background: transparent;
+    @apply text-foreground;
+    /* Smooth theme transition */
+    transition: background-color 0.4s ease, color 0.4s ease;
+  }
+  ::selection {
+    background: oklch(0.82 0.17 85 / 35%);
+    color: var(--foreground);
+  }
+  /* Global page scrollbar — thin, champagne-gold-tinted, theme-aware */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: oklch(0.82 0.17 85 / 40%) transparent;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: oklch(0.82 0.17 85 / 32%);
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: oklch(0.82 0.17 85 / 55%);
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+}
+
+/* ─── Premium textures & utilities ─── */
+@layer utilities {
+  .font-display {
+    font-family: var(--font-playfair), Georgia, serif;
+    font-optical-sizing: auto;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  /* Deep espresso-charcoal surface — theme-aware via CSS variables.
+     Multi-bloom: champagne crown, silver corner, bronze + copper whispers.
+     Signature texture: fine GUILLOCHÉ — engraved concentric arcs like a
+     banknote or watch dial, in champagne gold. */
+  .surface-obsidian {
+    background:
+      radial-gradient(120% 80% at 50% -10%, color-mix(in oklch, var(--surface-card) 82%, var(--gold) 18%) 0%, transparent 60%),
+      radial-gradient(80% 60% at 100% 100%, color-mix(in oklch, var(--silver) 11%, transparent) 0%, transparent 50%),
+      radial-gradient(55% 42% at 6% 32%, color-mix(in oklch, var(--bronze) 15%, transparent) 0%, transparent 58%),
+      radial-gradient(50% 38% at 94% 72%, color-mix(in oklch, var(--copper) 13%, transparent) 0%, transparent 58%),
+      linear-gradient(180deg, var(--surface-card) 0%, var(--surface-bg) 100%);
+    position: relative;
+  }
+  .surface-obsidian::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.85;
+    background-image: repeating-radial-gradient(circle at 50% 30%,
+      transparent 0px, transparent 39px,
+      oklch(0.84 0.12 82 / 0.05) 39px, oklch(0.84 0.12 82 / 0.05) 40px);
+  }
+  .light .surface-obsidian::before {
+    background-image: repeating-radial-gradient(circle at 50% 30%,
+      transparent 0px, transparent 39px,
+      oklch(0.55 0.12 78 / 0.07) 39px, oklch(0.55 0.12 78 / 0.07) 40px);
+  }
+
+  /* Warm stone texture — theme-aware.
+     Signature texture: fine VERTICAL BRUSHED metal lines. */
+  .surface-concrete {
+    background:
+      radial-gradient(100% 80% at 0% 0%, color-mix(in oklch, var(--surface-card) 72%, var(--bronze) 28%) 0%, transparent 50%),
+      radial-gradient(60% 45% at 88% 92%, color-mix(in oklch, var(--champagne) 10%, transparent) 0%, transparent 55%),
+      linear-gradient(135deg, var(--surface-card) 0%, var(--surface-bg) 100%);
+    position: relative;
+  }
+  .surface-concrete::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.5;
+    background-image:
+      repeating-linear-gradient(90deg, transparent 0px, transparent 1px, oklch(0.9 0.07 82 / 0.028) 1px, oklch(0.9 0.07 82 / 0.028) 2px),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.45' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: auto, 400px 400px;
+  }
+  /* Silk-lit bronze pool with flowing engraved waves — the statement
+     band between hero and catalog. Signature texture: SILK WAVES. */
+  .surface-bronze-glow {
+    background:
+      radial-gradient(60% 60% at 50% 50%, color-mix(in oklch, var(--bronze) 30%, transparent) 0%, transparent 70%),
+      radial-gradient(45% 35% at 85% 15%, color-mix(in oklch, var(--silver) 9%, transparent) 0%, transparent 60%),
+      linear-gradient(180deg, var(--surface-card) 0%, var(--surface-bg) 100%);
+    position: relative;
+  }
+  .surface-bronze-glow::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.75;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='400'%3E%3Cg fill='none' stroke='%23d8b57c' stroke-width='1' stroke-linecap='round'%3E%3Cpath d='M0,40 C160,12 320,68 480,40 S720,12 800,40' opacity='0.09'/%3E%3Cpath d='M0,110 C160,140 320,80 480,110 S720,140 800,110' opacity='0.075'/%3E%3Cpath d='M0,180 C160,150 320,210 480,180 S720,150 800,180' opacity='0.065'/%3E%3Cpath d='M0,250 C160,280 320,220 480,250 S720,280 800,250' opacity='0.075'/%3E%3Cpath d='M0,320 C160,292 320,348 480,320 S720,292 800,320' opacity='0.09'/%3E%3Cpath d='M0,390 C160,362 320,418 480,390 S720,362 800,390' opacity='0.07'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 800px 400px;
+  }
+  /* Legacy surface names — re-hued to the warm-metal family so old
+     classes stay valid while reading as champagne/silver/bronze. */
+  .surface-stone {
+    background:
+      radial-gradient(100% 100% at 0% 0%, color-mix(in oklch, var(--stone) 36%, transparent) 0%, transparent 50%),
+      linear-gradient(135deg, var(--surface-card) 0%, var(--surface-bg) 100%);
+  }
+  /* Champagne-silver field (legacy name: surface-teal).
+     Signature texture: micro DOT MATRIX engraved in gold. */
+  .surface-teal {
+    background:
+      radial-gradient(80% 60% at 50% 0%, color-mix(in oklch, var(--champagne) 14%, transparent) 0%, transparent 60%),
+      radial-gradient(45% 35% at 85% 80%, color-mix(in oklch, var(--silver) 10%, transparent) 0%, transparent 55%),
+      linear-gradient(180deg, var(--surface-card) 0%, var(--surface-bg) 100%);
+    position: relative;
+  }
+  .surface-teal::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.4;
+    background-image: radial-gradient(oklch(0.84 0.12 82 / 0.1) 1px, transparent 1.6px);
+    background-size: 22px 22px;
+  }
+  .light .surface-teal::before {
+    background-image: radial-gradient(oklch(0.5 0.12 78 / 0.14) 1px, transparent 1.6px);
+  }
+  /* Bronze bloom (legacy name: surface-burgundy) */
+  .surface-burgundy {
+    background:
+      radial-gradient(80% 60% at 50% 0%, color-mix(in oklch, var(--bronze) 18%, transparent) 0%, transparent 60%),
+      radial-gradient(40% 30% at 88% 82%, color-mix(in oklch, var(--copper) 12%, transparent) 0%, transparent 55%),
+      linear-gradient(180deg, var(--surface-card) 0%, var(--surface-bg) 100%);
+  }
+  /* Champagne bloom (legacy name: surface-forest) */
+  .surface-forest {
+    background:
+      radial-gradient(80% 60% at 50% 0%, color-mix(in oklch, var(--champagne) 16%, transparent) 0%, transparent 60%),
+      linear-gradient(180deg, var(--surface-card) 0%, var(--surface-bg) 100%);
+  }
+  /* Champagne-peach warm anchor (footprint stats wash) */
+  .surface-sand {
+    background:
+      radial-gradient(80% 60% at 50% 0%, color-mix(in oklch, var(--champagne) 15%, transparent) 0%, transparent 60%),
+      linear-gradient(180deg, var(--surface-card) 0%, var(--surface-bg) 100%);
+  }
+  /* Architectural bronze verticals + brushed-metal micro-lines —
+     the products gallery wall. Theme-aware. */
+  .surface-architectural {
+    background:
+      repeating-linear-gradient(90deg, var(--surface-bg) 0px, var(--surface-bg) 40px, var(--surface-card) 40px, var(--surface-card) 41px),
+      radial-gradient(70% 50% at 50% 0%, color-mix(in oklch, var(--champagne) 16%, transparent) 0%, transparent 60%),
+      linear-gradient(180deg, var(--surface-card) 0%, var(--surface-bg) 100%);
+    position: relative;
+  }
+  .surface-architectural::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.55;
+    background-image: repeating-linear-gradient(0deg, transparent 0px, transparent 5px, oklch(0.84 0.12 82 / 0.026) 5px, oklch(0.84 0.12 82 / 0.026) 6px);
+  }
+
+  /* ═══ ATELIER-TINTED DARK SURFACES — deep, dimensional, chromatic ═══ */
+
+  /* Champagne mother-of-pearl field (category explorer).
+     Signature texture: ART-DECO FAN — radiating engraved rays from the
+     top edge, like a 1930s marquetry fan. Theme-aware. */
+  .surface-pearl {
+    background:
+      radial-gradient(80% 60% at 50% 0%, color-mix(in oklch, var(--champagne) 16%, transparent) 0%, transparent 60%),
+      radial-gradient(50% 40% at 15% 85%, color-mix(in oklch, var(--silver) 9%, transparent) 0%, transparent 55%),
+      linear-gradient(180deg, var(--surface-card) 0%, var(--surface-bg) 100%);
+    position: relative;
+  }
+  .surface-pearl::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.9;
+    background-image: repeating-conic-gradient(from 170deg at 50% -8%,
+      transparent 0deg 7deg,
+      oklch(0.84 0.12 82 / 0.035) 7deg 7.7deg);
+  }
+  .light .surface-pearl::before {
+    background-image: repeating-conic-gradient(from 170deg at 50% -8%,
+      transparent 0deg 7deg,
+      oklch(0.55 0.12 78 / 0.05) 7deg 7.7deg);
+  }
+
+  /* Warm cream bloom — theme-aware */
+  .surface-cream {
+    background:
+      radial-gradient(80% 60% at 50% 0%, color-mix(in oklch, var(--champagne) 24%, transparent) 0%, transparent 60%),
+      linear-gradient(180deg, var(--surface-card) 0%, var(--surface-bg) 100%);
+    position: relative;
+  }
+  .surface-cream::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: var(--grain-opacity);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='250'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Champagne marble — warm metallic veins */
+  .surface-marble-light {
+    background:
+      radial-gradient(60% 50% at 30% 20%, color-mix(in oklch, var(--champagne) 20%, transparent) 0%, transparent 50%),
+      linear-gradient(135deg, var(--surface-card) 0%, var(--surface-bg) 50%, var(--surface-card) 100%);
+    position: relative;
+  }
+  .surface-marble-light::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: var(--grain-opacity);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cpath d='M0 50 Q80 90 150 40 T300 60' stroke='%23b08d57' fill='none' stroke-width='1' opacity='0.15'/%3E%3Cpath d='M0 120 Q60 80 120 130 T300 110' stroke='%23c4a06a' fill='none' stroke-width='0.8' opacity='0.1'/%3E%3Cpath d='M0 200 Q100 170 200 210 T300 190' stroke='%239a7a4e' fill='none' stroke-width='1.2' opacity='0.12'/%3E%3C/svg%3E");
+  }
+
+  /* Champagne-tinted — theme-aware */
+  .surface-champagne {
+    background:
+      radial-gradient(70% 50% at 50% 0%, color-mix(in oklch, var(--champagne) 26%, transparent) 0%, transparent 60%),
+      linear-gradient(180deg, var(--surface-card) 0%, var(--surface-bg) 100%);
+    position: relative;
+  }
+
+  /* ─── Section surface classes (unified warm-metal defaults) ───
+     Legacy color names — all now read as champagne/silver/bronze variants
+     of the same precious-metal system. Textures are per-class signatures. */
+  .surface-lavender {
+    background:
+      radial-gradient(80% 60% at 50% 0%, color-mix(in oklch, var(--champagne) 13%, transparent) 0%, transparent 60%),
+      linear-gradient(180deg, var(--surface-card) 0%, var(--surface-bg) 100%);
+  }
+  /* Rose-gold champagne field (testimonials).
+     Signature texture: SILK DIAGONAL WEAVE. */
+  .surface-rose {
+    background:
+      radial-gradient(80% 60% at 50% 0%, color-mix(in oklch, var(--rose-gold) 12%, transparent) 0%, transparent 60%),
+      radial-gradient(50% 40% at 15% 85%, color-mix(in oklch, var(--champagne) 12%, transparent) 0%, transparent 55%),
+      linear-gradient(180deg, var(--surface-card) 0%, var(--surface-bg) 100%);
+    position: relative;
+  }
+  .surface-rose::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.55;
+    background-image:
+      repeating-linear-gradient(45deg, transparent 0px, transparent 7px, oklch(0.84 0.12 82 / 0.022) 7px, oklch(0.84 0.12 82 / 0.022) 8px),
+      repeating-linear-gradient(-45deg, transparent 0px, transparent 7px, oklch(0.88 0.012 250 / 0.02) 7px, oklch(0.88 0.012 250 / 0.02) 8px);
+  }
+  .surface-mint {
+    background:
+      radial-gradient(80% 60% at 50% 0%, color-mix(in oklch, var(--silver) 11%, transparent) 0%, transparent 60%),
+      linear-gradient(180deg, var(--surface-card) 0%, var(--surface-bg) 100%);
+  }
+  /* Champagne gold wash (footprint stats band) */
+  .surface-amber {
+    background:
+      radial-gradient(80% 60% at 50% 0%, color-mix(in oklch, var(--champagne) 15%, transparent) 0%, transparent 60%),
+      radial-gradient(50% 40% at 85% 85%, color-mix(in oklch, var(--gold) 7%, transparent) 0%, transparent 55%),
+      linear-gradient(180deg, var(--surface-card) 0%, var(--surface-bg) 100%);
+  }
+  /* Bronze field with engraved verticals (You-Might-Like).
+     Signature texture: DECO VERTICALS. */
+  .surface-coral {
+    background:
+      radial-gradient(80% 60% at 50% 0%, color-mix(in oklch, var(--bronze) 16%, transparent) 0%, transparent 60%),
+      radial-gradient(50% 40% at 80% 80%, color-mix(in oklch, var(--gold) 8%, transparent) 0%, transparent 55%),
+      linear-gradient(180deg, var(--surface-card) 0%, var(--surface-bg) 100%);
+    position: relative;
+  }
+  .surface-coral::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.6;
+    background-image: repeating-linear-gradient(90deg, transparent 0px, transparent 26px, oklch(0.84 0.12 82 / 0.035) 26px, oklch(0.84 0.12 82 / 0.035) 27px);
+  }
+  .surface-sky {
+    background:
+      radial-gradient(80% 60% at 50% 0%, color-mix(in oklch, var(--silver) 10%, transparent) 0%, transparent 60%),
+      linear-gradient(180deg, var(--surface-card) 0%, var(--surface-bg) 100%);
+  }
+  .surface-lime {
+    background:
+      radial-gradient(80% 60% at 50% 0%, color-mix(in oklch, var(--champagne) 14%, transparent) 0%, transparent 60%),
+      linear-gradient(180deg, var(--surface-card) 0%, var(--surface-bg) 100%);
+  }
+  /* Espresso closing field (footer) with an engraved DIAMOND LATTICE. */
+  .surface-blush {
+    background:
+      radial-gradient(80% 60% at 50% 0%, color-mix(in oklch, var(--bronze) 14%, transparent) 0%, transparent 60%),
+      radial-gradient(50% 40% at 85% 85%, color-mix(in oklch, var(--gold) 8%, transparent) 0%, transparent 55%),
+      linear-gradient(180deg, var(--surface-card) 0%, var(--surface-bg) 100%);
+    position: relative;
+  }
+  .surface-blush::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.5;
+    background-image:
+      repeating-linear-gradient(45deg, transparent 0px, transparent 15px, oklch(0.84 0.12 82 / 0.028) 15px, oklch(0.84 0.12 82 / 0.028) 16px),
+      repeating-linear-gradient(-45deg, transparent 0px, transparent 15px, oklch(0.84 0.12 82 / 0.028) 15px, oklch(0.84 0.12 82 / 0.028) 16px);
+  }
+  .light .surface-rose::before {
+    background-image:
+      repeating-linear-gradient(45deg, transparent 0px, transparent 7px, oklch(0.5 0.12 78 / 0.05) 7px, oklch(0.5 0.12 78 / 0.05) 8px),
+      repeating-linear-gradient(-45deg, transparent 0px, transparent 7px, oklch(0.45 0.015 250 / 0.045) 7px, oklch(0.45 0.015 250 / 0.045) 8px);
+  }
+  .light .surface-coral::before {
+    background-image: repeating-linear-gradient(90deg, transparent 0px, transparent 26px, oklch(0.5 0.12 78 / 0.07) 26px, oklch(0.5 0.12 78 / 0.07) 27px);
+  }
+  .light .surface-blush::before {
+    background-image:
+      repeating-linear-gradient(45deg, transparent 0px, transparent 15px, oklch(0.5 0.12 78 / 0.06) 15px, oklch(0.5 0.12 78 / 0.06) 16px),
+      repeating-linear-gradient(-45deg, transparent 0px, transparent 15px, oklch(0.5 0.12 78 / 0.06) 15px, oklch(0.5 0.12 78 / 0.06) 16px);
+  }
+  .light .surface-concrete::before {
+    background-image:
+      repeating-linear-gradient(90deg, transparent 0px, transparent 1px, oklch(0.42 0.1 70 / 0.05) 1px, oklch(0.42 0.1 70 / 0.05) 2px),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.45' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: auto, 400px 400px;
+  }
+  .light .surface-architectural::before {
+    background-image: repeating-linear-gradient(0deg, transparent 0px, transparent 5px, oklch(0.42 0.1 70 / 0.05) 5px, oklch(0.42 0.1 70 / 0.05) 6px);
+  }
+  .light .surface-bronze-glow::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='400'%3E%3Cg fill='none' stroke='%23a87f4e' stroke-width='1' stroke-linecap='round'%3E%3Cpath d='M0,40 C160,12 320,68 480,40 S720,12 800,40' opacity='0.1'/%3E%3Cpath d='M0,110 C160,140 320,80 480,110 S720,140 800,110' opacity='0.085'/%3E%3Cpath d='M0,180 C160,150 320,210 480,180 S720,150 800,180' opacity='0.075'/%3E%3Cpath d='M0,250 C160,280 320,220 480,250 S720,280 800,250' opacity='0.085'/%3E%3Cpath d='M0,320 C160,292 320,348 480,320 S720,292 800,320' opacity='0.1'/%3E%3Cpath d='M0,390 C160,362 320,418 480,390 S720,362 800,390' opacity='0.08'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 800px 400px;
+  }
+  /* Champagne field with fine diagonal hatch (legacy surface) */
+  .surface-champagne::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    background: repeating-linear-gradient(115deg, transparent 0px, transparent 4px, oklch(0.85 0.1 80 / 0.15) 4px, oklch(0.85 0.1 80 / 0.15) 5px);
+  }
+
+  /* Warm linen — the warm neutral anchor */
+  .surface-linen {
+    background:
+      radial-gradient(80% 60% at 50% 0%, oklch(0.22 0.018 55 / 0.4) 0%, transparent 60%),
+      linear-gradient(180deg, oklch(0.17 0.012 55) 0%, oklch(0.12 0.008 60) 100%);
+    position: relative;
+  }
+  .surface-linen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.04;
+    background-image:
+      repeating-linear-gradient(0deg, transparent 0px, transparent 3px, oklch(0.5 0.02 50 / 0.08) 3px, oklch(0.5 0.02 50 / 0.08) 4px),
+      repeating-linear-gradient(90deg, transparent 0px, transparent 3px, oklch(0.5 0.02 50 / 0.08) 3px, oklch(0.5 0.02 50 / 0.08) 4px);
+  }
+
+  /* Warm ivory surface — for dual-tone section alternation */
+  .surface-ivory {
+    background:
+      radial-gradient(80% 60% at 50% 0%, oklch(0.92 0.012 80 / 0.6) 0%, transparent 60%),
+      linear-gradient(180deg, oklch(0.88 0.012 80) 0%, oklch(0.82 0.016 75) 100%);
+    position: relative;
+    color: oklch(0.18 0.02 55);
+  }
+  .surface-ivory::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Fine film grain noise overlay */
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.04;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Hairline gradient border — champagne/gold */
+  .border-hairline {
+    position: relative;
+  }
+  .border-hairline::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, oklch(0.84 0.14 85 / 0.65), oklch(1 0 0 / 0.06) 40%, oklch(0.84 0.14 85 / 0.3));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .text-bronze-gradient {
+    background: linear-gradient(115deg,
+      oklch(0.94 0.07 80) 0%,
+      oklch(0.84 0.12 70) 18%,
+      oklch(0.72 0.13 55) 34%,
+      oklch(0.66 0.15 48) 52%,
+      oklch(0.76 0.12 35) 66%,
+      oklch(0.85 0.11 62) 82%,
+      oklch(0.94 0.07 80) 100%);
+    -webkit-background-clip: text;
+            background-clip: text;
+    color: transparent;
+  }
+  /* Full MAISON metal text gradient — champagne specular → gold →
+     amber → bronze → gold again. Reads like a polished ingot catching
+     warm light — pure metal, no chromatic detours. */
+  .text-gold-gradient {
+    background: linear-gradient(115deg,
+      oklch(0.97 0.04 90) 0%,
+      oklch(0.92 0.11 88) 16%,
+      oklch(0.85 0.15 84) 34%,
+      oklch(0.76 0.15 70) 52%,
+      oklch(0.7 0.13 58) 66%,
+      oklch(0.82 0.13 78) 82%,
+      oklch(0.96 0.05 90) 100%);
+    -webkit-background-clip: text;
+            background-clip: text;
+    color: transparent;
+  }
+  /* Polished silver text — white specular → silver → graphite → silver.
+     The cool counter-voice to text-gold-gradient. */
+  .text-silver-gradient {
+    background: linear-gradient(115deg,
+      oklch(0.99 0.004 250) 0%,
+      oklch(0.93 0.01 250) 28%,
+      oklch(0.8 0.015 255) 52%,
+      oklch(0.9 0.012 250) 76%,
+      oklch(0.98 0.005 250) 100%);
+    -webkit-background-clip: text;
+            background-clip: text;
+    color: transparent;
+  }
+  .light .text-silver-gradient {
+    background: linear-gradient(115deg,
+      oklch(0.44 0.015 250) 0%,
+      oklch(0.38 0.02 250) 45%,
+      oklch(0.5 0.015 250) 100%);
+    -webkit-background-clip: text;
+            background-clip: text;
+    color: transparent;
+  }
+  .text-ivory-gradient {
+    background: linear-gradient(180deg, oklch(0.99 0.008 80) 0%, oklch(0.85 0.02 78) 100%);
+    -webkit-background-clip: text;
+            background-clip: text;
+    color: transparent;
+  }
+
+  .shadow-luxe {
+    box-shadow:
+      0 1px 0 0 oklch(1 0 0 / 0.04) inset,
+      0 30px 60px -20px oklch(0 0 0 / 0.7),
+      0 10px 20px -10px oklch(0 0 0 / 0.5);
+  }
+  .shadow-bronze {
+    box-shadow:
+      0 0 0 1px oklch(0.72 0.13 55 / 0.36),
+      0 2px 6px -2px oklch(0.5 0.12 45 / 0.4),
+      0 20px 50px -15px oklch(0.68 0.14 42 / 0.48);
+  }
+  /* Deep gold glow — ambient bloom + tight colored core
+     + top inner light. For hero CTAs, badges, and premium cards. */
+  .shadow-gold-deep {
+    box-shadow:
+      0 0 0 1px oklch(0.84 0.14 85 / 0.45),
+      0 1px 0 0 oklch(0.96 0.05 90 / 0.3) inset,
+      0 4px 14px -4px oklch(0.66 0.17 75 / 0.55),
+      0 24px 60px -18px oklch(0.75 0.15 80 / 0.6);
+  }
+
+  .glass-dark {
+    background: oklch(0.17 0.014 55 / 0.92);
+  }
+
+  /* ═══ LUXURY EXECUTION UTILITIES — the premium detail kit ═══
+     These build on the ATELIER token system above. Use them to give every
+     card, button, divider and label a consistent precious-metal finish. */
+
+  /* Frosted premium glass card — gradient sheen + blur + saturate boost,
+     hairline gold border via mask, and a 1px inner top light. Inner aurora:
+     champagne TL, bronze BR, silver whisper. */
+  .card-luxe {
+    position: relative;
+    background:
+      radial-gradient(120% 70% at 15% 0%, oklch(0.55 0.11 80 / 0.2) 0%, transparent 55%),
+      radial-gradient(90% 60% at 92% 100%, oklch(0.45 0.1 40 / 0.15) 0%, transparent 55%),
+      radial-gradient(70% 50% at 88% 12%, oklch(0.75 0.015 250 / 0.09) 0%, transparent 55%),
+      linear-gradient(160deg, oklch(0.24 0.016 55 / 0.6) 0%, oklch(0.18 0.014 55 / 0.75) 55%, oklch(0.16 0.014 55 / 0.8) 100%);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+            backdrop-filter: blur(14px) saturate(1.4);
+    box-shadow:
+      0 0 0 1px oklch(0.84 0.14 85 / 0.28),
+      0 1px 0 0 oklch(0.96 0.04 85 / 0.14) inset,
+      0 18px 40px -18px oklch(0 0 0 / 0.65);
+  }
+  .light .card-luxe {
+    background:
+      linear-gradient(160deg, oklch(1 0.006 80 / 0.88) 0%, oklch(0.98 0.01 78 / 0.82) 55%, oklch(0.96 0.014 76 / 0.86) 100%);
+    box-shadow:
+      0 0 0 1px oklch(0.56 0.16 82 / 0.3),
+      0 1px 0 0 oklch(1 0 0 / 0.7) inset,
+      0 18px 40px -18px oklch(0.4 0.08 60 / 0.24);
+  }
+
+  /* Gradient hairline border — gold→bronze→copper, for emphasis cards */
+  .border-gold-hairline {
+    position: relative;
+  }
+  .border-gold-hairline::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg,
+      oklch(0.9 0.11 90 / 0.7),
+      oklch(0.75 0.16 80 / 0.24) 35%,
+      oklch(0.7 0.14 45 / 0.4) 68%,
+      oklch(0.9 0.11 90 / 0.6));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* Engraved metal divider — thin gold line with a bright champagne
+     center specular, silver glint and bronze edges. Pure bullion. */
+  .divider-gold {
+    height: 1px;
+    background: linear-gradient(90deg,
+      transparent 0%,
+      oklch(0.7 0.1 55 / 0.42) 12%,
+      oklch(0.8 0.13 80 / 0.62) 28%,
+      oklch(0.95 0.07 88 / 1) 48%,
+      oklch(0.88 0.015 250 / 0.5) 66%,
+      oklch(0.75 0.12 60 / 0.45) 82%,
+      transparent 100%);
+  }
+
+  /* Luxury eyebrow — wide tracking champagne micro-label */
+  .eyebrow-luxe {
+    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    font-size: 0.625rem;
+    letter-spacing: 0.42em;
+    text-transform: uppercase;
+    color: oklch(0.9 0.11 80 / 0.95);
+  }
+  .light .eyebrow-luxe {
+    color: oklch(0.46 0.15 78);
+  }
+
+  /* Ambient gold-silver-bronze aurora — for behind-card light pools.
+     Gold core with cool silver + warm bronze whispers: two metals
+     in conversation, nothing more. */
+  .aura-gold {
+    background:
+      radial-gradient(closest-side, oklch(0.83 0.16 85 / 0.24), transparent 72%),
+      radial-gradient(closest-side at 68% 30%, oklch(0.9 0.012 250 / 0.11), transparent 70%),
+      radial-gradient(closest-side at 30% 72%, oklch(0.72 0.13 55 / 0.12), transparent 68%);
+  }
+
+  /* Breathing glow — transform/opacity-safe ambient pulse */
+  @keyframes glow-breathe {
+    0%, 100% { opacity: 0.55; transform: scale(1); }
+    50% { opacity: 0.95; transform: scale(1.06); }
+  }
+  .animate-glow-breathe { animation: glow-breathe 6.5s ease-in-out infinite; }
+
+  /* Slow specular sweep for metal surfaces — translate-only, GPU friendly */
+  @keyframes sheen-sweep {
+    0% { transform: translateX(-130%) skewX(-18deg); }
+    55%, 100% { transform: translateX(240%) skewX(-18deg); }
+  }
+  .animate-sheen-sweep { animation: sheen-sweep 5.5s cubic-bezier(0.65, 0, 0.25, 1) infinite; }
+
+  /* Shimmering gold text — animated background-position on the metal gradient */
+  .text-gold-shimmer {
+    background: linear-gradient(115deg,
+      oklch(0.93 0.07 85) 0%, oklch(0.84 0.14 85) 18%, oklch(0.72 0.17 80) 36%,
+      oklch(0.78 0.12 45) 46%, oklch(0.95 0.06 88) 55%, oklch(0.84 0.14 85) 68%,
+      oklch(0.72 0.17 80) 84%, oklch(0.93 0.07 85) 100%);
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+            background-clip: text;
+    color: transparent;
+    animation: shimmer 6s linear infinite;
+  }
+
+  /* Premium primary button — engraved gold ingot with sweep; pair with
+     group-hover for the specular. Solid, never flat. Espresso ink text. */
+  .btn-gold {
+    position: relative;
+    overflow: hidden;
+    background:
+      linear-gradient(180deg, oklch(0.94 0.1 90) 0%, oklch(0.82 0.17 85) 42%, oklch(0.68 0.15 70) 78%, oklch(0.58 0.14 55) 100%);
+    color: oklch(0.24 0.04 55);
+    box-shadow:
+      0 0 0 1px oklch(0.92 0.1 90 / 0.6),
+      0 1px 0 0 oklch(0.98 0.04 95 / 0.6) inset,
+      0 -1px 0 0 oklch(0.45 0.11 50 / 0.4) inset,
+      0 4px 16px -4px oklch(0.7 0.16 80 / 0.6),
+      0 18px 44px -14px oklch(0.78 0.15 70 / 0.65);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .btn-gold:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 0 0 1px oklch(0.95 0.09 92 / 0.7),
+      0 1px 0 0 oklch(1 0.02 95 / 0.7) inset,
+      0 -1px 0 0 oklch(0.45 0.11 50 / 0.4) inset,
+      0 8px 24px -6px oklch(0.74 0.18 82 / 0.65),
+      0 26px 60px -16px oklch(0.78 0.16 75 / 0.75);
+  }
+  .btn-gold:active { transform: translateY(0); }
+  .light .btn-gold {
+    background:
+      linear-gradient(180deg, oklch(0.85 0.15 85) 0%, oklch(0.7 0.17 82) 45%, oklch(0.6 0.16 70) 100%);
+    color: oklch(0.99 0.008 80);
+  }
+
+  /* Metallic inlay line — for premium stat/value underlines */
+  .inlay-gold {
+    background: linear-gradient(90deg, transparent, oklch(0.84 0.14 85 / 0.8) 30%, oklch(0.96 0.09 90 / 1) 50%, oklch(0.84 0.14 85 / 0.8) 70%, transparent);
+  }
+
+  /* Champagne text helper */
+  .text-champagne { color: var(--champagne); }
+  .text-gold { color: var(--gold); }
+  .text-amber { color: var(--amber); }
+  .text-copper { color: var(--copper); }
+
+  /* ── Jewel text helpers — full-voice chroma companions ──
+     Use sparingly: one jewel accent per element reads as intention,
+     many reads as confetti. */
+  .text-jewel-emerald { color: var(--jewel-emerald); }
+  .text-jewel-garnet { color: var(--jewel-garnet); }
+  .text-jewel-rose { color: var(--jewel-rose); }
+  .text-jewel-teal { color: var(--jewel-teal); }
+  .text-jewel-plum { color: var(--jewel-plum); }
+
+  /* ── Extended palette text helpers ── */
+  .text-silver { color: var(--silver); }
+  .text-platinum { color: var(--platinum); }
+  .text-rose-gold { color: var(--rose-gold); }
+  .text-ruby { color: var(--ruby); }
+  .text-burgundy { color: var(--burgundy); }
+  .text-crimson { color: var(--crimson); }
+  .text-coral { color: var(--coral); }
+  .text-terracotta { color: var(--terracotta); }
+  .text-emerald { color: var(--emerald); }
+  .text-forest { color: var(--forest); }
+  .text-olive { color: var(--olive); }
+  .text-sage { color: var(--sage); }
+  .text-mint { color: var(--mint); }
+  .text-peach { color: var(--peach); }
+  .text-blush { color: var(--blush); }
+  .text-plum { color: var(--plum); }
+  .text-magenta { color: var(--magenta); }
+
+  /* Dual-metal ambient aurora — silver + gold + bronze whispers for
+     section backdrops that need metallic depth beyond aura-gold. */
+  .aura-jewel {
+    background:
+      radial-gradient(closest-side, oklch(0.9 0.012 250 / 0.12), transparent 70%),
+      radial-gradient(closest-side at 70% 30%, oklch(0.83 0.15 85 / 0.15), transparent 68%),
+      radial-gradient(closest-side at 30% 70%, oklch(0.72 0.12 55 / 0.1), transparent 68%);
+  }
+
+  /* Dual-metal text — silver→gold→champagne. A metal duotone for
+     hero-calibre headlines that wants two voices, warm and cool. */
+  .text-jewel-gradient {
+    background: linear-gradient(115deg,
+      oklch(0.93 0.01 250) 0%,
+      oklch(0.88 0.12 84) 38%,
+      oklch(0.8 0.14 72) 62%,
+      oklch(0.94 0.03 88) 100%);
+    -webkit-background-clip: text;
+            background-clip: text;
+    color: transparent;
+  }
+  .light .text-jewel-gradient {
+    background: linear-gradient(115deg,
+      oklch(0.42 0.015 250) 0%,
+      oklch(0.48 0.13 82) 45%,
+      oklch(0.52 0.11 88) 100%);
+    -webkit-background-clip: text;
+            background-clip: text;
+    color: transparent;
+  }
+
+  /* ─── Light-mode overrides — warm ivory grounds with champagne,
+     bronze and silver metallic washes. Unified MAISON palette. ─── */
+  .light .surface-obsidian {
+    background:
+      radial-gradient(120% 80% at 50% -10%, oklch(0.88 0.1 85 / 0.6) 0%, transparent 60%),
+      radial-gradient(80% 60% at 100% 100%, oklch(0.78 0.02 250 / 0.1) 0%, transparent 50%),
+      radial-gradient(60% 50% at 15% 75%, oklch(0.82 0.07 60 / 0.1) 0%, transparent 55%),
+      linear-gradient(180deg, oklch(0.94 0.04 82 / 0.82) 0%, oklch(0.92 0.03 80 / 0.82) 100%);
+  }
+  .light .surface-concrete {
+    background:
+      radial-gradient(100% 80% at 0% 0%, oklch(0.85 0.08 70 / 0.6) 0%, transparent 50%),
+      radial-gradient(60% 40% at 80% 80%, oklch(0.84 0.06 40 / 0.1) 0%, transparent 50%),
+      linear-gradient(135deg, oklch(0.92 0.035 75 / 0.82) 0%, oklch(0.95 0.025 78 / 0.82) 100%);
+  }
+  .light .surface-concrete::before {
+    opacity: 0.025;
+  }
+  .light .surface-bronze-glow {
+    background:
+      radial-gradient(60% 60% at 50% 50%, oklch(0.7 0.13 55 / 0.2) 0%, transparent 70%),
+      radial-gradient(40% 30% at 20% 20%, oklch(0.78 0.1 80 / 0.12) 0%, transparent 50%),
+      linear-gradient(180deg, oklch(0.93 0.04 70 / 0.82) 0%, oklch(0.96 0.025 75 / 0.82) 100%);
+  }
+  .light .surface-stone {
+    background:
+      radial-gradient(100% 100% at 0% 0%, oklch(0.86 0.04 60 / 0.6) 0%, transparent 50%),
+      radial-gradient(50% 40% at 90% 90%, oklch(0.84 0.05 80 / 0.1) 0%, transparent 50%),
+      linear-gradient(135deg, oklch(0.93 0.022 65 / 0.82) 0%, oklch(0.95 0.015 70 / 0.82) 100%);
+  }
+  .light .surface-teal {
+    background:
+      radial-gradient(80% 60% at 50% 0%, oklch(0.72 0.09 82 / 0.22) 0%, transparent 60%),
+      radial-gradient(50% 40% at 80% 80%, oklch(0.78 0.02 250 / 0.09) 0%, transparent 50%),
+      linear-gradient(180deg, oklch(0.93 0.028 80 / 0.82) 0%, oklch(0.95 0.022 80 / 0.82) 100%);
+  }
+  .light .surface-burgundy {
+    background:
+      radial-gradient(80% 60% at 50% 0%, oklch(0.72 0.08 62 / 0.2) 0%, transparent 60%),
+      radial-gradient(50% 40% at 20% 80%, oklch(0.7 0.07 48 / 0.09) 0%, transparent 50%),
+      linear-gradient(180deg, oklch(0.93 0.025 76 / 0.82) 0%, oklch(0.95 0.02 78 / 0.82) 100%);
+  }
+  .light .surface-forest {
+    background:
+      radial-gradient(80% 60% at 50% 0%, oklch(0.72 0.09 84 / 0.2) 0%, transparent 60%),
+      linear-gradient(180deg, oklch(0.93 0.028 80 / 0.82) 0%, oklch(0.95 0.02 82 / 0.82) 100%);
+  }
+  .light .surface-sand {
+    background:
+      radial-gradient(80% 60% at 50% 0%, oklch(0.74 0.08 70 / 0.2) 0%, transparent 60%),
+      radial-gradient(50% 40% at 20% 80%, oklch(0.72 0.07 58 / 0.1) 0%, transparent 50%),
+      linear-gradient(180deg, oklch(0.93 0.025 76 / 0.82) 0%, oklch(0.95 0.02 78 / 0.82) 100%);
+  }
+  .light .surface-architectural {
+    background:
+      repeating-linear-gradient(90deg, oklch(0.9 0.025 75 / 0.82) 0px, oklch(0.9 0.025 75 / 0.82) 40px, oklch(0.93 0.018 78 / 0.82) 40px, oklch(0.93 0.018 78 / 0.82) 41px),
+      radial-gradient(60% 40% at 50% 0%, oklch(0.82 0.07 85 / 0.12) 0%, transparent 60%),
+      linear-gradient(180deg, oklch(0.91 0.028 76 / 0.82) 0%, oklch(0.95 0.018 78 / 0.82) 100%);
+  }
+  .light .surface-pearl {
+    background:
+      radial-gradient(80% 60% at 50% 0%, oklch(0.74 0.08 82 / 0.2) 0%, transparent 60%),
+      radial-gradient(50% 40% at 80% 80%, oklch(0.78 0.02 250 / 0.1) 0%, transparent 50%),
+      linear-gradient(180deg, oklch(0.93 0.028 80 / 0.82) 0%, oklch(0.95 0.022 80 / 0.82) 100%);
+  }
+  .light .surface-cream {
+    background:
+      radial-gradient(80% 60% at 50% 0%, oklch(0.72 0.1 80 / 0.18) 0%, transparent 60%),
+      radial-gradient(50% 40% at 20% 80%, oklch(0.74 0.08 95 / 0.1) 0%, transparent 50%),
+      linear-gradient(180deg, oklch(0.92 0.035 80 / 0.82) 0%, oklch(0.95 0.025 82 / 0.82) 100%);
+  }
+  .light .surface-marble-light {
+    background:
+      radial-gradient(60% 50% at 30% 20%, oklch(0.72 0.09 85 / 0.16) 0%, transparent 50%),
+      radial-gradient(40% 30% at 80% 70%, oklch(0.72 0.08 50 / 0.12) 0%, transparent 50%),
+      linear-gradient(135deg, oklch(0.91 0.03 82 / 0.82) 0%, oklch(0.95 0.02 84 / 0.82) 50%, oklch(0.92 0.025 80 / 0.82) 100%);
+  }
+  .light .surface-marble-light::before {
+    opacity: 0.03;
+  }
+  .light .surface-champagne {
+    background:
+      radial-gradient(70% 50% at 50% 0%, oklch(0.72 0.1 85 / 0.2) 0%, transparent 60%),
+      radial-gradient(50% 40% at 80% 80%, oklch(0.7 0.09 45 / 0.12) 0%, transparent 50%),
+      linear-gradient(180deg, oklch(0.91 0.05 82 / 0.82) 0%, oklch(0.95 0.035 84 / 0.82) 100%);
+  }
+  .light .surface-champagne::before {
+    opacity: 0.025;
+  }
+  .light .surface-linen {
+    background:
+      radial-gradient(80% 60% at 50% 0%, oklch(0.7 0.08 55 / 0.16) 0%, transparent 60%),
+      radial-gradient(50% 40% at 20% 80%, oklch(0.68 0.06 65 / 0.1) 0%, transparent 50%),
+      linear-gradient(180deg, oklch(0.9 0.04 55 / 0.82) 0%, oklch(0.94 0.028 55 / 0.82) 100%);
+  }
+  .light .glass-dark {
+    background: oklch(0.95 0.015 78 / 0.92);
+    border: 1px solid oklch(0.26 0.02 55 / 0.12);
+  }
+
+  /* ─── Light-mode legacy surfaces — warm metal family ─── */
+  .light .surface-lavender {
+    background:
+      radial-gradient(80% 60% at 50% 0%, oklch(0.72 0.08 84 / 0.18) 0%, transparent 60%),
+      linear-gradient(180deg, oklch(0.93 0.025 80 / 0.82) 0%, oklch(0.95 0.02 80 / 0.82) 100%);
+  }
+  .light .surface-rose {
+    background:
+      radial-gradient(80% 60% at 50% 0%, oklch(0.74 0.07 60 / 0.18) 0%, transparent 60%),
+      radial-gradient(50% 40% at 20% 80%, oklch(0.72 0.08 82 / 0.1) 0%, transparent 50%),
+      linear-gradient(180deg, oklch(0.93 0.025 78 / 0.82) 0%, oklch(0.95 0.02 80 / 0.82) 100%);
+  }
+  .light .surface-mint {
+    background:
+      radial-gradient(80% 60% at 50% 0%, oklch(0.76 0.02 250 / 0.12) 0%, transparent 60%),
+      linear-gradient(180deg, oklch(0.93 0.022 80 / 0.82) 0%, oklch(0.95 0.018 80 / 0.82) 100%);
+  }
+  .light .surface-amber {
+    background:
+      radial-gradient(80% 60% at 50% 0%, oklch(0.74 0.08 82 / 0.22) 0%, transparent 60%),
+      radial-gradient(50% 40% at 20% 80%, oklch(0.72 0.06 68 / 0.1) 0%, transparent 50%),
+      linear-gradient(180deg, oklch(0.93 0.028 78 / 0.82) 0%, oklch(0.95 0.02 80 / 0.82) 100%);
+  }
+  .light .surface-coral {
+    background:
+      radial-gradient(80% 60% at 50% 0%, oklch(0.72 0.08 60 / 0.2) 0%, transparent 60%),
+      radial-gradient(50% 40% at 80% 80%, oklch(0.74 0.07 82 / 0.1) 0%, transparent 50%),
+      linear-gradient(180deg, oklch(0.93 0.025 76 / 0.82) 0%, oklch(0.95 0.02 78 / 0.82) 100%);
+  }
+  .light .surface-sky {
+    background:
+      radial-gradient(80% 60% at 50% 0%, oklch(0.76 0.025 250 / 0.12) 0%, transparent 60%),
+      linear-gradient(180deg, oklch(0.93 0.022 80 / 0.82) 0%, oklch(0.95 0.018 80 / 0.82) 100%);
+  }
+  .light .surface-lime {
+    background:
+      radial-gradient(80% 60% at 50% 0%, oklch(0.73 0.08 84 / 0.18) 0%, transparent 60%),
+      linear-gradient(180deg, oklch(0.93 0.025 80 / 0.82) 0%, oklch(0.95 0.02 80 / 0.82) 100%);
+  }
+  .light .surface-blush {
+    background:
+      radial-gradient(80% 60% at 50% 0%, oklch(0.72 0.07 66 / 0.18) 0%, transparent 60%),
+      radial-gradient(50% 40% at 20% 80%, oklch(0.74 0.06 82 / 0.1) 0%, transparent 50%),
+      linear-gradient(180deg, oklch(0.93 0.022 78 / 0.82) 0%, oklch(0.95 0.018 80 / 0.82) 100%);
+  }
+  /* Gallery section vignette — deep espresso-charcoal, translucent so
+     the starlight headliner glows through behind the globe (planetarium) */
+  .hey-gallery-vignette {
+    background: radial-gradient(70% 60% at 50% 45%, oklch(0.22 0.05 55 / 0.82) 0%, oklch(0.14 0.03 50 / 0.82) 70%, oklch(0.11 0.03 55 / 0.82) 100%);
+  }
+  .light .hey-gallery-vignette {
+    background: radial-gradient(70% 60% at 50% 45%, oklch(0.92 0.035 80 / 0.85) 0%, oklch(0.88 0.03 75 / 0.85) 70%, oklch(0.85 0.03 72 / 0.85) 100%);
+  }
+
+  /* ─── Hero bloom layers — theme-aware ───
+     Warm gold core + silver top-right + bronze bottom-left + copper
+     whisper: a precious-metal aurora. Light mode: champagne + silver. */
+  .hey-hero-bloom-desktop {
+    background:
+      radial-gradient(70% 50% at 50% 38%, oklch(0.34 0.11 80 / 0.5) 0%, transparent 60%),
+      radial-gradient(50% 40% at 80% 80%, oklch(0.5 0.04 250 / 0.13) 0%, transparent 60%),
+      radial-gradient(35% 30% at 12% 78%, oklch(0.42 0.1 50 / 0.16) 0%, transparent 60%),
+      radial-gradient(30% 26% at 88% 18%, oklch(0.58 0.09 42 / 0.12) 0%, transparent 60%);
+  }
+  .light .hey-hero-bloom-desktop {
+    background:
+      radial-gradient(70% 50% at 50% 38%, oklch(0.82 0.11 80 / 0.45) 0%, transparent 60%),
+      radial-gradient(50% 40% at 80% 80%, oklch(0.8 0.02 250 / 0.14) 0%, transparent 60%);
+  }
+  .hey-hero-bloom-mobile {
+    background:
+      radial-gradient(60% 40% at 50% 30%, oklch(0.32 0.11 80 / 0.55) 0%, transparent 60%),
+      radial-gradient(40% 30% at 20% 85%, oklch(0.48 0.04 250 / 0.12) 0%, transparent 60%),
+      radial-gradient(35% 28% at 85% 15%, oklch(0.54 0.1 45 / 0.12) 0%, transparent 60%);
+  }
+  .light .hey-hero-bloom-mobile {
+    background:
+      radial-gradient(60% 40% at 50% 30%, oklch(0.83 0.1 80 / 0.55) 0%, transparent 60%),
+      radial-gradient(40% 30% at 20% 85%, oklch(0.8 0.02 250 / 0.12) 0%, transparent 60%);
+  }
+
+  /* Light-mode: softer shadows (heavy black shadows are too harsh on light) */
+  .light .shadow-luxe {
+    box-shadow:
+      0 1px 0 0 oklch(0 0 0 / 0.03) inset,
+      0 20px 40px -20px oklch(0.26 0.02 55 / 0.18),
+      0 8px 16px -8px oklch(0.26 0.02 55 / 0.12);
+  }
+  .light .shadow-gold-deep {
+    box-shadow:
+      0 0 0 1px oklch(0.56 0.16 82 / 0.4),
+      0 1px 0 0 oklch(1 0 0 / 0.5) inset,
+      0 4px 14px -4px oklch(0.6 0.16 80 / 0.45),
+      0 20px 50px -16px oklch(0.65 0.13 70 / 0.45);
+  }
+  /* Light-mode: deeper gold gradient text for legibility on light bg */
+  .light .text-bronze-gradient {
+    background: linear-gradient(115deg, oklch(0.55 0.13 70) 0%, oklch(0.45 0.15 55) 40%, oklch(0.52 0.13 45) 70%, oklch(0.6 0.12 65) 100%);
+    -webkit-background-clip: text;
+            background-clip: text;
+    color: transparent;
+  }
+  .light .text-gold-gradient {
+    background: linear-gradient(115deg, oklch(0.48 0.15 82) 0%, oklch(0.4 0.15 85) 30%, oklch(0.34 0.13 62) 55%, oklch(0.42 0.13 48) 78%, oklch(0.48 0.13 78) 100%);
+    -webkit-background-clip: text;
+            background-clip: text;
+    color: transparent;
+  }
+  .light .text-ivory-gradient {
+    background: linear-gradient(180deg, oklch(0.26 0.02 55) 0%, oklch(0.42 0.03 60) 100%);
+    -webkit-background-clip: text;
+            background-clip: text;
+    color: transparent;
+  }
+
+  /* ─── DiagonalImageFlow gallery typography ───
+     Dark mode: warm ivory + gold glow with heavy dark shadows.
+     Light mode: espresso ink with lighter shadows. */
+  .hey-gallery-headline {
+    color: #F7F0E4;
+    text-shadow: 0 2px 4px rgba(28,12,4,0.9), 0 6px 20px rgba(28,12,4,0.85), 0 0 42px oklch(0.8 0.13 85 / 0.35);
+  }
+  .hey-gallery-subtext {
+    color: #EBDDC6;
+    text-shadow: 0 2px 4px rgba(28,12,4,0.9), 0 6px 20px rgba(28,12,4,0.85);
+  }
+  .hey-gallery-rule {
+    background: linear-gradient(to right, transparent, oklch(0.87 0.13 85), oklch(0.9 0.012 250), oklch(0.74 0.12 60), oklch(0.87 0.13 85), transparent);
+  }
+  .light .hey-gallery-headline {
+    color: oklch(0.32 0.05 50);
+    text-shadow: 0 1px 3px rgba(255,251,240,0.9), 0 2px 10px rgba(255,251,240,0.75), 0 4px 18px rgba(0,0,0,0.1);
+  }
+  .light .hey-gallery-subtext {
+    color: oklch(0.3 0.03 55);
+    text-shadow: 0 1px 2px rgba(255,251,240,0.9), 0 2px 8px rgba(255,251,240,0.7);
+  }
+  .light .hey-gallery-rule {
+    background: linear-gradient(to right, transparent, oklch(0.56 0.16 82), oklch(0.46 0.015 250), oklch(0.5 0.12 60), oklch(0.56 0.16 82), transparent);
+  }
+  /* (gallery-scrim lives at top level below — Tailwind v4 tree-shakes
+     @layer utilities rules whose class isn't detected in source scanning,
+     and the arbitrary value h-[min(90%,640px)] in the same className
+     string breaks detection. Unlayered CSS is always emitted.) */
+
+  /* Custom scrollbars */
+  .scroll-luxe::-webkit-scrollbar { width: 8px; height: 8px; }
+  .scroll-luxe::-webkit-scrollbar-track { background: transparent; }
+  .scroll-luxe::-webkit-scrollbar-thumb {
+    background: oklch(0.82 0.17 85 / 0.4);
+    border-radius: 999px;
+  }
+  .scroll-luxe::-webkit-scrollbar-thumb:hover { background: oklch(0.82 0.17 85 / 0.6); }
+
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+  /* Marquee */
+  @keyframes marquee-x {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .animate-marquee-x { animation: marquee-x 40s linear infinite; }
+  .animate-marquee-x-slow { animation: marquee-x 60s linear infinite; }
+  .animate-marquee-x-rev { animation: marquee-x 50s linear infinite reverse; }
+
+  @keyframes float-y {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  .animate-float { animation: float-y 6s ease-in-out infinite; }
+
+  @keyframes orbit-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes orbit-spin-rev {
+    from { transform: rotate(360deg); }
+    to { transform: rotate(0deg); }
+  }
+  .animate-orbit-slow { animation: orbit-spin 60s linear infinite; }
+  .animate-orbit-rev { animation: orbit-spin 80s linear infinite reverse; }
+
+  @keyframes pulse-ring {
+    0% { transform: scale(0.95); opacity: 0.7; }
+    70% { transform: scale(1.3); opacity: 0; }
+    100% { opacity: 0; }
+  }
+  .animate-pulse-ring { animation: pulse-ring 3s ease-out infinite; }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+  .animate-shimmer {
+    background: linear-gradient(110deg, transparent 25%, oklch(0.93 0.1 85 / 0.28) 42%, oklch(0.97 0.06 90 / 0.36) 50%, oklch(0.8 0.12 45 / 0.24) 58%, transparent 75%);
+    background-size: 200% 100%;
+    animation: shimmer 2.5s ease-in-out infinite;
+  }
+
+  /* ═══ VIVID GRADIENT UTILITIES — hero / CTA / jewel-spectrum fills ═══ */
+  .bg-gradient-hero { background-image: var(--gradient-hero); }
+  .bg-gradient-cta { background-image: var(--gradient-cta); }
+  .bg-gradient-emerald-gold { background-image: var(--gradient-emerald-gold); }
+  .bg-gradient-plum-rose { background-image: var(--gradient-plum-rose); }
+
+  /* ═══ DUAL-METAL EYEBROW RULES — engraved light-catch lines ═══
+     Silver→gold on the left, bronze→gold on the right: every eyebrow
+     label carries the two-metal signature. */
+  .eyebrow-rule {
+    background: linear-gradient(90deg, transparent 0%, var(--silver) 48%, var(--gold) 100%);
+  }
+  .eyebrow-rule-r {
+    background: linear-gradient(270deg, transparent 0%, var(--copper) 48%, var(--gold) 100%);
+  }
+  .light .eyebrow-rule {
+    background: linear-gradient(90deg, transparent 0%, oklch(0.44 0.015 250) 48%, oklch(0.5 0.15 82) 100%);
+  }
+  .light .eyebrow-rule-r {
+    background: linear-gradient(270deg, transparent 0%, oklch(0.46 0.12 40) 48%, oklch(0.5 0.15 82) 100%);
+  }
+
+  /* ════════════════════════════════════════════════════════════════
+   * HEY Hero — Luxury light-mode texture layers (ATELIER POLYCHROME)
+   * ════════════════════════════════════════════════════════════════
+   * Four purely decorative background layers that stack BEHIND all hero
+   * content. They are NO-OPs in dark mode (transparent, 0 opacity) and
+   * only render in light mode. Each layer is `pointer-events: none` so
+   * it never intercepts taps/clicks on the hero content.
+   *
+   *   .hey-hero-lux-base       — warm ivory base color (#f7f2e8) wash
+   *   .hey-hero-lux-grain      — SVG film grain @ 0.045 opacity, overlay
+   *   .hey-hero-lux-glow-tr    — top-right champagne-gold mesh glow, blur 70px
+   *   .hey-hero-lux-glow-bl    — bottom-left rose-gold glow, blur 80px
+   *   .hey-hero-lux-dotgrid    — repeating radial dot matrix, 24×24px
+   *
+   * Layer order in the DOM (back → front):
+   *   base  →  dotgrid  →  glow-tr  →  glow-bl  →  grain (on top)
+   * All sit at z-index: 0 inside the section; existing content is
+   * z-10 and above. No text-legibility impact — grain is at 0.045
+   * opacity with overlay blend, which only subtly enriches the ivory.
+   * ════════════════════════════════════════════════════════════════ */
+  .hey-hero-lux-base,
+  .hey-hero-lux-grain,
+  .hey-hero-lux-glow-tr,
+  .hey-hero-lux-glow-bl,
+  .hey-hero-lux-dotgrid {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    /* Transparent in dark mode — these layers are light-mode-only. */
+    background: transparent;
+    opacity: 0;
+  }
+
+  /* Warm ivory base wash — slightly warmer than the existing surface
+     gradient so the luxury layers have the intended #f7f2e8 ground. */
+  .light .hey-hero-lux-base {
+    background: linear-gradient(180deg, #f7f2e8 0%, #f0e9db 100%);
+    opacity: 0.6;
+  }
+
+  /* Subtle SVG film grain — overlay blend at 0.045 opacity.
+     Sits on top of every other luxury layer so the grain reads. */
+  .light .hey-hero-lux-grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='heyLuxGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23heyLuxGrain)'/%3E%3C/svg%3E");
+    background-size: 220px 220px;
+    background-repeat: repeat;
+    opacity: 0.045;
+    mix-blend-mode: overlay;
+  }
+
+  /* Top-right champagne-gold mesh glow. Positioning is done with a
+     radial-gradient anchored to the top-right corner, then heavily
+     blurred. The blurred element fills the hero so the glow bleeds
+     across without needing exact card coordinates. */
+  .light .hey-hero-lux-glow-tr {
+    background: radial-gradient(circle at 85% 15%, rgba(222, 186, 120, 0.42) 0%, rgba(222, 186, 120, 0.2) 30%, transparent 60%);
+    filter: blur(70px);
+    opacity: 1;
+  }
+
+  /* Bottom-left warm champagne glow — counterpart to the champagne,
+     balancing the metal warmth diagonally across the hero. */
+  .light .hey-hero-lux-glow-bl {
+    background: radial-gradient(circle at 12% 88%, rgba(216, 181, 124, 0.3) 0%, rgba(216, 181, 124, 0.15) 35%, transparent 65%);
+    filter: blur(80px);
+    opacity: 1;
+  }
+
+  /* Subtle dot matrix — radial-gradient pattern, 24×24px cells.
+     Very low opacity (0.1 inside the color) so it reads as texture
+     rather than a visible grid. */
+  .light .hey-hero-lux-dotgrid {
+    background-image: radial-gradient(rgba(150, 110, 60, 0.1) 1px, transparent 1px);
+    background-size: 24px 24px;
+    background-position: 0 0;
+    opacity: 1;
+  }
+
+  /* ════════════════════════════════════════════════════════════════
+   * HEY Hero — Visible flowing-wave texture layer (ATELIER POLYCHROME)
+   * ════════════════════════════════════════════════════════════════
+   * Replaces the old straight-grid lines with organic, topographic-
+   * contour-style flowing waves. ~22 cubic-bezier wave paths with
+   * varying amplitudes and phases create a rich, premium texture
+   * that looks like wind-flow visualization or a luxury map.
+   *
+   * The SVG is a data URI — dark mode uses champagne-gold strokes
+   * (#d8b57c), light mode uses bronze strokes (#a87f4e).
+   *
+   * An 11-stop radial mask provides an ULTRA-SMOOTH, buttery fade
+   * from fully transparent at center to fully opaque at edges. No
+   * visible "cut" or hard transition anywhere — the waves dissolve
+   * gradually into the background.
+   *
+   * `pointer-events: none` so the layer never intercepts taps/clicks.
+   * ════════════════════════════════════════════════════════════════ */
+  .hey-hero-lux-lines {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    /* Dark mode (default): champagne-gold flowing waves */
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A//www.w3.org/2000/svg'%20width%3D'1200'%20height%3D'1200'%20viewBox%3D'0%200%201200%201200'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cg%20fill%3D'none'%20stroke%3D'%23d8b57c'%20stroke-width%3D'1'%20stroke-linecap%3D'round'%3E%3Cpath%20d%3D'M0%2C52%20C130%2C34%20330%2C70%20600%2C52%20S910%2C34%201200%2C52'%20opacity%3D'0.34'/%3E%3Cpath%20d%3D'M0%2C104%20C190%2C126%20410%2C82%20600%2C104%20S990%2C126%201200%2C104'%20opacity%3D'0.32'/%3E%3Cpath%20d%3D'M0%2C156%20C250%2C130%20490%2C182%20600%2C156%20S1070%2C130%201200%2C156'%20opacity%3D'0.29'/%3E%3Cpath%20d%3D'M0%2C208%20C310%2C238%20330%2C178%20600%2C208%20S910%2C238%201200%2C208'%20opacity%3D'0.27'/%3E%3Cpath%20d%3D'M0%2C260%20C130%2C226%20410%2C294%20600%2C260%20S990%2C226%201200%2C260'%20opacity%3D'0.25'/%3E%3Cpath%20d%3D'M0%2C312%20C190%2C330%20490%2C294%20600%2C312%20S1070%2C330%201200%2C312'%20opacity%3D'0.23'/%3E%3Cpath%20d%3D'M0%2C364%20C250%2C342%20330%2C386%20600%2C364%20S910%2C342%201200%2C364'%20opacity%3D'0.20'/%3E%3Cpath%20d%3D'M0%2C416%20C310%2C442%20410%2C390%20600%2C416%20S990%2C442%201200%2C416'%20opacity%3D'0.18'/%3E%3Cpath%20d%3D'M0%2C468%20C130%2C438%20490%2C498%20600%2C468%20S1070%2C438%201200%2C468'%20opacity%3D'0.16'/%3E%3Cpath%20d%3D'M0%2C520%20C190%2C554%20330%2C486%20600%2C520%20S910%2C554%201200%2C520'%20opacity%3D'0.13'/%3E%3Cpath%20d%3D'M0%2C572%20C250%2C554%20410%2C590%20600%2C572%20S990%2C554%201200%2C572'%20opacity%3D'0.11'/%3E%3Cpath%20d%3D'M0%2C624%20C310%2C646%20490%2C602%20600%2C624%20S1070%2C646%201200%2C624'%20opacity%3D'0.11'/%3E%3Cpath%20d%3D'M0%2C676%20C130%2C650%20330%2C702%20600%2C676%20S910%2C650%201200%2C676'%20opacity%3D'0.13'/%3E%3Cpath%20d%3D'M0%2C728%20C190%2C758%20410%2C698%20600%2C728%20S990%2C758%201200%2C728'%20opacity%3D'0.16'/%3E%3Cpath%20d%3D'M0%2C780%20C250%2C746%20490%2C814%20600%2C780%20S1070%2C746%201200%2C780'%20opacity%3D'0.18'/%3E%3Cpath%20d%3D'M0%2C832%20C310%2C850%20330%2C814%20600%2C832%20S910%2C850%201200%2C832'%20opacity%3D'0.20'/%3E%3Cpath%20d%3D'M0%2C884%20C130%2C862%20410%2C906%20600%2C884%20S990%2C862%201200%2C884'%20opacity%3D'0.23'/%3E%3Cpath%20d%3D'M0%2C936%20C190%2C962%20490%2C910%20600%2C936%20S1070%2C962%201200%2C936'%20opacity%3D'0.25'/%3E%3Cpath%20d%3D'M0%2C988%20C250%2C958%20330%2C1018%20600%2C988%20S910%2C958%201200%2C988'%20opacity%3D'0.27'/%3E%3Cpath%20d%3D'M0%2C1040%20C310%2C1074%20410%2C1006%20600%2C1040%20S990%2C1074%201200%2C1040'%20opacity%3D'0.29'/%3E%3Cpath%20d%3D'M0%2C1092%20C130%2C1074%20490%2C1110%20600%2C1092%20S1070%2C1074%201200%2C1092'%20opacity%3D'0.32'/%3E%3Cpath%20d%3D'M0%2C1144%20C190%2C1166%20330%2C1122%20600%2C1144%20S910%2C1166%201200%2C1144'%20opacity%3D'0.34'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    /* 11-stop radial mask for an ultra-smooth, buttery fade.
+       The gradient transitions through many small alpha steps so
+       there is no visible "cut" or banding — the waves dissolve
+       gradually from opaque edges to a transparent center. */
+    -webkit-mask-image: radial-gradient(ellipse 90% 85% at 50% 50%,
+      transparent 0%,
+      transparent 8%,
+      rgba(0,0,0,0.04) 14%,
+      rgba(0,0,0,0.10) 22%,
+      rgba(0,0,0,0.20) 30%,
+      rgba(0,0,0,0.35) 38%,
+      rgba(0,0,0,0.52) 46%,
+      rgba(0,0,0,0.68) 54%,
+      rgba(0,0,0,0.82) 62%,
+      rgba(0,0,0,0.91) 72%,
+      rgba(0,0,0,0.96) 84%,
+      rgb(0,0,0) 100%
+    );
+            mask-image: radial-gradient(ellipse 90% 85% at 50% 50%,
+      transparent 0%,
+      transparent 8%,
+      rgba(0,0,0,0.04) 14%,
+      rgba(0,0,0,0.10) 22%,
+      rgba(0,0,0,0.20) 30%,
+      rgba(0,0,0,0.35) 38%,
+      rgba(0,0,0,0.52) 46%,
+      rgba(0,0,0,0.68) 54%,
+      rgba(0,0,0,0.82) 62%,
+      rgba(0,0,0,0.91) 72%,
+      rgba(0,0,0,0.96) 84%,
+      rgb(0,0,0) 100%
+    );
+  }
+
+  /* Light mode: bronze waves on the ivory luxury base */
+  .light .hey-hero-lux-lines {
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A//www.w3.org/2000/svg'%20width%3D'1200'%20height%3D'1200'%20viewBox%3D'0%200%201200%201200'%20preserveAspectRatio%3D'xMidYMid%20slice'%3E%3Cg%20fill%3D'none'%20stroke%3D'%23a87f4e'%20stroke-width%3D'1'%20stroke-linecap%3D'round'%3E%3Cpath%20d%3D'M0%2C52%20C130%2C34%20330%2C70%20600%2C52%20S910%2C34%201200%2C52'%20opacity%3D'0.34'/%3E%3Cpath%20d%3D'M0%2C104%20C190%2C126%20410%2C82%20600%2C104%20S990%2C126%201200%2C104'%20opacity%3D'0.32'/%3E%3Cpath%20d%3D'M0%2C156%20C250%2C130%20490%2C182%20600%2C156%20S1070%2C130%201200%2C156'%20opacity%3D'0.29'/%3E%3Cpath%20d%3D'M0%2C208%20C310%2C238%20330%2C178%20600%2C208%20S910%2C238%201200%2C208'%20opacity%3D'0.27'/%3E%3Cpath%20d%3D'M0%2C260%20C130%2C226%20410%2C294%20600%2C260%20S990%2C226%201200%2C260'%20opacity%3D'0.25'/%3E%3Cpath%20d%3D'M0%2C312%20C190%2C330%20490%2C294%20600%2C312%20S1070%2C330%201200%2C312'%20opacity%3D'0.23'/%3E%3Cpath%20d%3D'M0%2C364%20C250%2C342%20330%2C386%20600%2C364%20S910%2C342%201200%2C364'%20opacity%3D'0.20'/%3E%3Cpath%20d%3D'M0%2C416%20C310%2C442%20410%2C390%20600%2C416%20S990%2C442%201200%2C416'%20opacity%3D'0.18'/%3E%3Cpath%20d%3D'M0%2C468%20C130%2C438%20490%2C498%20600%2C468%20S1070%2C438%201200%2C468'%20opacity%3D'0.16'/%3E%3Cpath%20d%3D'M0%2C520%20C190%2C554%20330%2C486%20600%2C520%20S910%2C554%201200%2C520'%20opacity%3D'0.13'/%3E%3Cpath%20d%3D'M0%2C572%20C250%2C554%20410%2C590%20600%2C572%20S990%2C554%201200%2C572'%20opacity%3D'0.11'/%3E%3Cpath%20d%3D'M0%2C624%20C310%2C646%20490%2C602%20600%2C624%20S1070%2C646%201200%2C624'%20opacity%3D'0.11'/%3E%3Cpath%20d%3D'M0%2C676%20C130%2C650%20330%2C702%20600%2C676%20S910%2C650%201200%2C676'%20opacity%3D'0.13'/%3E%3Cpath%20d%3D'M0%2C728%20C190%2C758%20410%2C698%20600%2C728%20S990%2C758%201200%2C728'%20opacity%3D'0.16'/%3E%3Cpath%20d%3D'M0%2C780%20C250%2C746%20490%2C814%20600%2C780%20S1070%2C746%201200%2C780'%20opacity%3D'0.18'/%3E%3Cpath%20d%3D'M0%2C832%20C310%2C850%20330%2C814%20600%2C832%20S910%2C850%201200%2C832'%20opacity%3D'0.20'/%3E%3Cpath%20d%3D'M0%2C884%20C130%2C862%20410%2C906%20600%2C884%20S990%2C862%201200%2C884'%20opacity%3D'0.23'/%3E%3Cpath%20d%3D'M0%2C936%20C190%2C962%20490%2C910%20600%2C936%20S1070%2C962%201200%2C936'%20opacity%3D'0.25'/%3E%3Cpath%20d%3D'M0%2C988%20C250%2C958%20330%2C1018%20600%2C988%20S910%2C958%201200%2C988'%20opacity%3D'0.27'/%3E%3Cpath%20d%3D'M0%2C1040%20C310%2C1074%20410%2C1006%20600%2C1040%20S990%2C1074%201200%2C1040'%20opacity%3D'0.29'/%3E%3Cpath%20d%3D'M0%2C1092%20C130%2C1074%20490%2C1110%20600%2C1092%20S1070%2C1074%201200%2C1092'%20opacity%3D'0.32'/%3E%3Cpath%20d%3D'M0%2C1144%20C190%2C1166%20330%2C1122%20600%2C1144%20S910%2C1166%201200%2C1144'%20opacity%3D'0.34'/%3E%3C/g%3E%3C/svg%3E");
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+ * MAISON OR & ARGENT — ONE unified precious-metal system
+ * ═══════════════════════════════════════════════════════════════════
+ * Replaces the former vivid per-section polychrome skins. Direction
+ * changed: one restrained, high-graphics gold/silver/champagne language
+ * across EVERY section — premium like a haute joaillerie vitrine.
+ *
+ * All [data-tone] hue re-assignments and per-section utility re-skins
+ * have been removed. Sections now inherit the global gold family
+ * (var(--gold), var(--gold-bright), var(--champagne), var(--silver)…)
+ * and draw their personality from the signature engraved textures on
+ * their surface-* classes:
+ *
+ *   hero / gallery / exchange / infoarc / promise / recent / premium
+ *     → surface-obsidian   — guilloché engraved rings + metal blooms
+ *   statement band         → surface-bronze-glow — silk waves
+ *   category explorer      → surface-pearl   — art-deco fan rays
+ *   products               → surface-architectural — brushed metal wall
+ *   faq                    → surface-concrete — vertical brushed lines
+ *   sub-brands             → surface-teal    — micro dot matrix
+ *   testimonials           → surface-rose    — silk diagonal weave
+ *   you-might-like         → surface-coral   — deco verticals
+ *   footer                 → surface-blush   — diamond lattice
+ *
+ * data-tone attributes remain on the section roots as pure metadata
+ * (no CSS rules needed) so future scoping stays possible.
+ * ═══════════════════════════════════════════════════════════════════ */
+
+/* Hero gets the richest aura: a full gold ingot pool with silver + bronze
+   reflections breathing behind the orbit. */
+[data-tone="hero"] .aura-gold {
+  background:
+    radial-gradient(closest-side, oklch(0.83 0.16 85 / 0.3), transparent 72%),
+    radial-gradient(closest-side at 68% 30%, oklch(0.9 0.012 250 / 0.13), transparent 70%),
+    radial-gradient(closest-side at 30% 72%, oklch(0.72 0.13 55 / 0.14), transparent 68%),
+    radial-gradient(closest-side at 78% 62%, oklch(0.78 0.1 42 / 0.1), transparent 68%);
+}
+
+/* Footer closing line — a grander champagne→silver→bronze engraved band. */
+[data-tone="footer"] .divider-gold {
+  background: linear-gradient(90deg,
+    transparent 0%,
+    oklch(0.7 0.1 55 / 0.45) 14%,
+    oklch(0.8 0.13 80 / 0.65) 30%,
+    oklch(0.96 0.06 88 / 1) 50%,
+    oklch(0.9 0.015 250 / 0.55) 68%,
+    oklch(0.75 0.12 60 / 0.5) 84%,
+    transparent 100%);
+}
+
+/* recompile-marker-v6 */
+
+
+/* ═══════════════════════════════════════════════════════════════════
+ * STARLIGHT HEADLINER — Rolls-Royce-inspired fiber-optic ceiling
+ * (rendered by src/components/hey/Starlight.tsx on a fixed canvas)
+ *
+ * Layer order, back → front:
+ *   html base color  →  .starlight-ceiling (z-index: -10)  →  body,
+ *   sections (translucent --surface-* veils), content, nav, overlays.
+ * A star can therefore never overlap a letter — the whole constellation
+ * is permanently BEHIND the writing, glowing through the silk veils.
+ * ═══════════════════════════════════════════════════════════════════ */
+.starlight-ceiling {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  display: block;
+  pointer-events: none; /* never intercepts clicks, taps or text selection */
+}
+
+/* Accessibility — the canvas itself is static imagery; twinkle is drawn
+   internally and honors prefers-reduced-motion inside the component. */
+@media (prefers-reduced-motion: reduce) {
+  .starlight-ceiling {
+    animation: none;
+  }
+}
+/* starlight-marker-v1 */
+
+/* ═══════════════════════════════════════════════════════════════════
+ * ATELIER CLAIR — Light-mode per-section color personalities (2026)
+ * ═══════════════════════════════════════════════════════════════════
+ * Direction: in LIGHT mode every section gets its own clearly
+ * distinguishable tinted ground + accent family, while ALL text stays
+ * bold and legible (ink L≈0.23-0.40 on grounds L≥0.93 — AA+).
+ * DARK MODE IS COMPLETELY UNTOUCHED: every selector below is scoped
+ * to `.light`, so the dark theme renders exactly as before.
+ *
+ * How it works:
+ *   1. `.light [data-tone="x"]` overrides the section GROUND with a
+ *      distinctive tinted ivory wash (unlayered CSS beats the layered
+ *      .light .surface-* rules).
+ *   2. The same rule re-points the accent vars (`--gold`, `--gold-bright`,
+ *      `--amber`, `--champagne`) — Tailwind v4 compiles every gold-family
+ *      utility to var(--gold) at runtime, so prices, badges, borders and
+ *      glows re-skin per section in one line. The `accent-color` reference
+ *      is required so the custom-property rules survive compilation.
+ *   3. Scoped `.eyebrow-luxe` / `.divider-gold` / `.text-gold-gradient`
+ *      refinements per tone give each section a signature voice.
+ * ═══════════════════════════════════════════════════════════════════ */
+
+/* ── HERO — champagne-gold identity (richest of the family) ── */
+.light [data-tone="hero"] {
+  --gold: oklch(0.5 0.16 82);
+  --gold-bright: oklch(0.56 0.15 88);
+  accent-color: var(--gold);
+}
+.light [data-tone="hero"] .eyebrow-luxe {
+  color: oklch(0.46 0.16 80);
+}
+
+/* ── FLOW (Our Gallery, after hero) — burgundy-plum showcase ── */
+.light [data-tone="flow"] {
+  --gold: oklch(0.46 0.13 30);
+  --gold-bright: oklch(0.52 0.12 25);
+  --champagne: oklch(0.54 0.1 20);
+  accent-color: var(--gold);
+  background:
+    radial-gradient(120% 90% at 50% 0%, oklch(0.72 0.11 25 / 0.16) 0%, transparent 55%),
+    radial-gradient(100% 80% at 50% 100%, oklch(0.66 0.1 345 / 0.12) 0%, transparent 60%),
+    linear-gradient(180deg, oklch(0.965 0.016 75) 0%, oklch(0.955 0.022 45) 50%, oklch(0.962 0.018 30) 100%);
+}
+
+/* ── SUB-BRANDS — emerald / sage garden ── */
+.light [data-tone="subbrands"] {
+  --gold: oklch(0.44 0.11 152);
+  --gold-bright: oklch(0.5 0.12 155);
+  --amber: oklch(0.46 0.1 160);
+  --champagne: oklch(0.5 0.07 145);
+  accent-color: var(--gold);
+  background:
+    radial-gradient(90% 70% at 50% 0%, oklch(0.68 0.09 155 / 0.18) 0%, transparent 55%),
+    radial-gradient(60% 40% at 85% 90%, oklch(0.7 0.07 130 / 0.1) 0%, transparent 50%),
+    linear-gradient(180deg, oklch(0.955 0.02 150) 0%, oklch(0.945 0.028 152) 55%, oklch(0.94 0.032 155) 100%);
+}
+.light [data-tone="subbrands"] .eyebrow-luxe {
+  color: oklch(0.42 0.11 152);
+}
+
+/* ── CATEGORY EXPLORER — terracotta / peach atelier ── */
+.light [data-tone="category"] {
+  --gold: oklch(0.47 0.12 40);
+  --gold-bright: oklch(0.52 0.12 45);
+  --amber: oklch(0.5 0.11 50);
+  --champagne: oklch(0.52 0.09 55);
+  accent-color: var(--gold);
+  background:
+    radial-gradient(90% 70% at 50% 0%, oklch(0.72 0.1 50 / 0.18) 0%, transparent 55%),
+    radial-gradient(60% 40% at 10% 95%, oklch(0.7 0.09 35 / 0.12) 0%, transparent 50%),
+    linear-gradient(180deg, oklch(0.955 0.022 50) 0%, oklch(0.945 0.03 45) 55%, oklch(0.942 0.032 40) 100%);
+}
+.light [data-tone="category"] .eyebrow-luxe {
+  color: oklch(0.45 0.12 40);
+}
+
+/* ── PRODUCTS — bronze-gold foundry on brushed stone ── */
+.light [data-tone="products"] {
+  --gold: oklch(0.46 0.13 62);
+  --gold-bright: oklch(0.52 0.13 68);
+  --amber: oklch(0.48 0.12 72);
+  --champagne: oklch(0.52 0.08 68);
+  accent-color: var(--gold);
+  background:
+    radial-gradient(90% 60% at 50% 0%, oklch(0.7 0.09 70 / 0.16) 0%, transparent 55%),
+    linear-gradient(180deg, oklch(0.95 0.02 72) 0%, oklch(0.942 0.028 68) 50%, oklch(0.948 0.024 64) 100%);
+}
+.light [data-tone="products"] .eyebrow-luxe {
+  color: oklch(0.44 0.13 62);
+}
+
+/* ── PRICE TICKER — copper chrome wire ── */
+.light [data-tone="ticker"] {
+  --gold: oklch(0.46 0.13 42);
+  --gold-bright: oklch(0.52 0.12 45);
+  --champagne: oklch(0.52 0.09 50);
+  accent-color: var(--gold);
+  background:
+    radial-gradient(80% 120% at 50% 50%, oklch(0.72 0.1 45 / 0.14) 0%, transparent 60%),
+    linear-gradient(180deg, oklch(0.955 0.02 60) 0%, oklch(0.948 0.026 50) 100%);
+}
+
+/* ── FOOTPRINT (stats) — emerald / mint numerals ── */
+.light [data-tone="footprint"] {
+  --gold: oklch(0.44 0.11 152);
+  --gold-bright: oklch(0.5 0.12 155);
+  --amber: oklch(0.46 0.1 160);
+  --champagne: oklch(0.5 0.07 145);
+  accent-color: var(--gold);
+  background:
+    radial-gradient(90% 70% at 50% 0%, oklch(0.66 0.1 155 / 0.2) 0%, transparent 55%),
+    radial-gradient(50% 40% at 85% 85%, oklch(0.68 0.08 140 / 0.12) 0%, transparent 50%),
+    linear-gradient(180deg, oklch(0.95 0.022 150) 0%, oklch(0.942 0.03 152) 55%, oklch(0.938 0.034 155) 100%);
+}
+.light [data-tone="footprint"] .eyebrow-luxe {
+  color: oklch(0.42 0.11 152);
+}
+
+/* ── VIDEOS — crimson cinema ── */
+.light [data-tone="videos"] {
+  --gold: oklch(0.45 0.14 22);
+  --gold-bright: oklch(0.5 0.13 25);
+  --amber: oklch(0.48 0.12 35);
+  --champagne: oklch(0.5 0.09 30);
+  accent-color: var(--gold);
+  background:
+    radial-gradient(90% 70% at 50% 0%, oklch(0.7 0.1 22 / 0.16) 0%, transparent 55%),
+    radial-gradient(60% 40% at 90% 90%, oklch(0.68 0.09 12 / 0.1) 0%, transparent 50%),
+    linear-gradient(180deg, oklch(0.955 0.02 25) 0%, oklch(0.948 0.028 22) 55%, oklch(0.945 0.03 18) 100%);
+}
+.light [data-tone="videos"] .eyebrow-luxe {
+  color: oklch(0.44 0.14 22);
+}
+
+/* ── INFO ARC — neutral ivory stage (cards bring the jewel spectrum) ── */
+.light [data-tone="infoarc"] {
+  --gold: oklch(0.5 0.15 82);
+  accent-color: var(--gold);
+  background:
+    radial-gradient(90% 60% at 50% 0%, oklch(0.7 0.08 85 / 0.15) 0%, transparent 55%),
+    linear-gradient(180deg, oklch(0.958 0.018 80) 0%, oklch(0.95 0.024 78) 100%);
+}
+
+/* ── EXCHANGE — forest / emerald rail ── */
+.light [data-tone="exchange"] {
+  --gold: oklch(0.4 0.09 148);
+  --gold-bright: oklch(0.46 0.1 150);
+  --amber: oklch(0.44 0.09 155);
+  --champagne: oklch(0.48 0.06 145);
+  accent-color: var(--gold);
+  background:
+    radial-gradient(90% 70% at 50% 0%, oklch(0.64 0.08 150 / 0.18) 0%, transparent 55%),
+    linear-gradient(180deg, oklch(0.952 0.022 148) 0%, oklch(0.945 0.028 145) 55%, oklch(0.94 0.03 142) 100%);
+}
+.light [data-tone="exchange"] .eyebrow-luxe {
+  color: oklch(0.38 0.09 148);
+}
+
+/* ── GALLERY GLOBE — orchid / plum conservatory ── */
+.light [data-tone="gallery"] {
+  --gold: oklch(0.44 0.11 345);
+  --gold-bright: oklch(0.5 0.11 345);
+  --amber: oklch(0.46 0.1 330);
+  --champagne: oklch(0.5 0.07 340);
+  accent-color: var(--gold);
+  background:
+    radial-gradient(90% 70% at 50% 0%, oklch(0.7 0.09 345 / 0.16) 0%, transparent 55%),
+    radial-gradient(60% 40% at 12% 90%, oklch(0.68 0.08 330 / 0.1) 0%, transparent 50%),
+    linear-gradient(180deg, oklch(0.955 0.02 345) 0%, oklch(0.948 0.028 340) 55%, oklch(0.945 0.03 335) 100%);
+}
+.light [data-tone="gallery"] .eyebrow-luxe {
+  color: oklch(0.42 0.11 345);
+}
+
+/* ── APP INSTALL — rose-gold titanium ── */
+.light [data-tone="app"] {
+  --gold: oklch(0.48 0.11 35);
+  --gold-bright: oklch(0.53 0.11 40);
+  --amber: oklch(0.5 0.1 45);
+  --champagne: oklch(0.52 0.08 50);
+  accent-color: var(--gold);
+  background:
+    radial-gradient(90% 70% at 50% 0%, oklch(0.72 0.09 35 / 0.16) 0%, transparent 55%),
+    linear-gradient(180deg, oklch(0.955 0.022 35) 0%, oklch(0.948 0.028 40) 55%, oklch(0.945 0.03 30) 100%);
+}
+.light [data-tone="app"] .eyebrow-luxe {
+  color: oklch(0.46 0.11 35);
+}
+
+/* ── YOU MIGHT LIKE — coral / peach warm counterpoint ── */
+.light [data-tone="yml"] {
+  --gold: oklch(0.48 0.12 45);
+  --gold-bright: oklch(0.53 0.12 50);
+  --amber: oklch(0.5 0.11 55);
+  --champagne: oklch(0.52 0.09 58);
+  accent-color: var(--gold);
+  background:
+    radial-gradient(90% 70% at 50% 0%, oklch(0.72 0.1 50 / 0.17) 0%, transparent 55%),
+    linear-gradient(180deg, oklch(0.955 0.022 50) 0%, oklch(0.948 0.03 48) 55%, oklch(0.945 0.032 45) 100%);
+}
+.light [data-tone="yml"] .eyebrow-luxe {
+  color: oklch(0.46 0.12 45);
+}
+
+/* ── RECENTLY VIEWED — graphite / steel showcase ── */
+.light [data-tone="recent"] {
+  --gold: oklch(0.44 0.015 250);
+  --gold-bright: oklch(0.5 0.015 250);
+  --amber: oklch(0.46 0.03 70);
+  --champagne: oklch(0.5 0.03 78);
+  accent-color: var(--gold);
+  background:
+    radial-gradient(90% 60% at 50% 0%, oklch(0.7 0.015 250 / 0.13) 0%, transparent 55%),
+    linear-gradient(180deg, oklch(0.952 0.012 78) 0%, oklch(0.948 0.016 250) 100%);
+}
+.light [data-tone="recent"] .eyebrow-luxe {
+  color: oklch(0.4 0.03 60);
+}
+
+/* ── PREMIUM INFO — champagne atelier vitrine ── */
+.light [data-tone="premium"] {
+  --gold: oklch(0.5 0.13 78);
+  --gold-bright: oklch(0.55 0.13 82);
+  --amber: oklch(0.52 0.12 70);
+  --champagne: oklch(0.54 0.08 80);
+  accent-color: var(--gold);
+  background:
+    radial-gradient(90% 70% at 50% 0%, oklch(0.74 0.09 82 / 0.18) 0%, transparent 55%),
+    linear-gradient(180deg, oklch(0.958 0.022 82) 0%, oklch(0.95 0.028 80) 100%);
+}
+
+/* ── TRUSTED BRANDS — pearl + engraved silver ── */
+.light [data-tone="brands"] {
+  --gold: oklch(0.48 0.09 70);
+  --gold-bright: oklch(0.52 0.09 75);
+  accent-color: var(--gold);
+  background:
+    radial-gradient(80% 60% at 50% 50%, oklch(0.72 0.06 80 / 0.14) 0%, transparent 60%),
+    linear-gradient(180deg, oklch(0.955 0.016 80) 0%, oklch(0.95 0.02 78) 100%);
+}
+
+/* ── FAQ — plum reading room ── */
+.light [data-tone="faq"] {
+  --gold: oklch(0.44 0.1 345);
+  --gold-bright: oklch(0.5 0.1 345);
+  --amber: oklch(0.46 0.09 330);
+  --champagne: oklch(0.5 0.07 340);
+  accent-color: var(--gold);
+  background:
+    radial-gradient(90% 70% at 50% 0%, oklch(0.7 0.09 345 / 0.15) 0%, transparent 55%),
+    linear-gradient(180deg, oklch(0.955 0.018 345) 0%, oklch(0.95 0.024 340) 55%, oklch(0.948 0.026 335) 100%);
+}
+.light [data-tone="faq"] .eyebrow-luxe {
+  color: oklch(0.42 0.1 345);
+}
+
+/* ── TESTIMONIALS — rose-gold salon ── */
+.light [data-tone="testimonials"] {
+  --gold: oklch(0.47 0.1 25);
+  --gold-bright: oklch(0.52 0.1 30);
+  --amber: oklch(0.5 0.1 40);
+  --champagne: oklch(0.52 0.08 35);
+  accent-color: var(--gold);
+  background:
+    radial-gradient(90% 70% at 50% 0%, oklch(0.72 0.09 25 / 0.16) 0%, transparent 55%),
+    linear-gradient(180deg, oklch(0.955 0.02 25) 0%, oklch(0.948 0.028 22) 55%, oklch(0.945 0.03 18) 100%);
+}
+.light [data-tone="testimonials"] .eyebrow-luxe {
+  color: oklch(0.45 0.1 25);
+}
+
+/* ── PROMISE (TrustBadges) — emerald seal on pearl ── */
+.light [data-tone="promise"] {
+  --gold: oklch(0.44 0.11 152);
+  --gold-bright: oklch(0.5 0.12 155);
+  --champagne: oklch(0.5 0.07 145);
+  accent-color: var(--gold);
+  background:
+    radial-gradient(90% 70% at 50% 0%, oklch(0.66 0.1 155 / 0.16) 0%, transparent 55%),
+    linear-gradient(180deg, oklch(0.952 0.02 150) 0%, oklch(0.945 0.028 152) 100%);
+}
+
+/* ── CONTACT — copper / sand architectural drawing ── */
+.light [data-tone="contact"] {
+  --gold: oklch(0.46 0.12 42);
+  --gold-bright: oklch(0.52 0.12 45);
+  --amber: oklch(0.48 0.11 55);
+  --champagne: oklch(0.52 0.08 60);
+  accent-color: var(--gold);
+  background:
+    radial-gradient(90% 70% at 50% 0%, oklch(0.72 0.09 55 / 0.16) 0%, transparent 55%),
+    linear-gradient(180deg, oklch(0.955 0.02 65) 0%, oklch(0.948 0.026 55) 55%, oklch(0.945 0.028 45) 100%);
+}
+.light [data-tone="contact"] .eyebrow-luxe {
+  color: oklch(0.44 0.12 42);
+}
+
+/* ── FOOTER — burgundy closing aurora ── */
+.light [data-tone="footer"] {
+  --gold: oklch(0.44 0.1 15);
+  --gold-bright: oklch(0.5 0.1 20);
+  --amber: oklch(0.46 0.09 25);
+  --champagne: oklch(0.5 0.07 30);
+  accent-color: var(--gold);
+  background:
+    radial-gradient(90% 60% at 50% 0%, oklch(0.68 0.09 20 / 0.15) 0%, transparent 55%),
+    linear-gradient(180deg, oklch(0.952 0.02 20) 0%, oklch(0.945 0.028 15) 60%, oklch(0.942 0.03 12) 100%);
+}
+.light [data-tone="footer"] .eyebrow-luxe {
+  color: oklch(0.42 0.1 15);
+}
+.light [data-tone="footer"] .divider-gold {
+  background: linear-gradient(90deg,
+    transparent 0%,
+    oklch(0.5 0.1 15 / 0.55) 14%,
+    oklch(0.6 0.11 25 / 0.75) 30%,
+    oklch(0.42 0.09 80 / 0.9) 50%,
+    oklch(0.55 0.1 20 / 0.7) 68%,
+    oklch(0.5 0.1 15 / 0.55) 84%,
+    transparent 100%);
+}
+
+/* ── ScrollHeadline band (surface-bronze-glow, no data-tone) ──
+   Keep its silk identity but deepen the light wash + bronze voice. */
+.light .surface-bronze-glow {
+  background:
+    radial-gradient(60% 60% at 50% 50%, oklch(0.66 0.12 55 / 0.22) 0%, transparent 70%),
+    radial-gradient(40% 30% at 20% 20%, oklch(0.74 0.1 80 / 0.14) 0%, transparent 50%),
+    linear-gradient(180deg, oklch(0.95 0.03 60) 0%, oklch(0.955 0.022 75) 100%);
+}
+
+/* ═══ BOLD-TEXT REINFORCEMENT (light mode only) ═══
+   The user's brief: "every text visible, not dim but boldly visible."
+   Muted/secondary text gets a firm contrast floor (token-driven). */
+.light .text-muted-foreground { color: oklch(0.37 0.032 58); }
+
+/* ═══════════════════════════════════════════════════════════════════
+ * THE GALLERY SHOWCASE — light-mode deep upgrade (data-tone="flow")
+ * ═══════════════════════════════════════════════════════════════════
+ * The cinematic image flow right after the hero gets its richest
+ * light-mode treatment: warm champagne ground with burgundy + plum
+ * blooms, crisp light-friendly tile shadows with a pearl hairline,
+ * an engraved bronze-burgundy gradient headline, bolder subtext and
+ * a jewel-line divider. Dark mode untouched (all .light-scoped). */
+
+/* Tile shadows — replace the heavy black cinema shadow with a crisp,
+   warm, layered light-mode shadow + pearl hairline ring. Inline styles
+   beat stylesheet rules, so !important is required here. */
+.light [data-tone="flow"] .flow-tile {
+  box-shadow:
+    0 0 0 1px oklch(0.99 0.008 80 / 0.95),
+    0 0 0 2px oklch(0.72 0.11 60 / 0.38),
+    0 14px 34px -14px oklch(0.32 0.05 45 / 0.42),
+    0 8px 22px -10px oklch(0.6 0.12 70 / 0.32),
+    0 4px 10px -6px oklch(0.3 0.04 30 / 0.2) !important;
+}
+
+/* Photo veil — keep photographic depth but warm + soften for light */
+.light [data-tone="flow"] .flow-veil {
+  background-image: linear-gradient(to top,
+    oklch(0.22 0.04 35 / 0.3) 0%,
+    transparent 45%,
+    oklch(0.22 0.04 35 / 0.12) 100%) !important;
+}
+
+/* Kicker — light-mode-only micro-label above the headline.
+   Hidden entirely in dark mode (display:none default). */
+.flow-kicker {
+  display: none;
+}
+.light .flow-kicker {
+  display: block;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.38em;
+  text-transform: uppercase;
+  color: oklch(0.46 0.12 30);
+  margin-bottom: 14px;
+  text-shadow:
+    0 1px 2px oklch(0.99 0.008 80 / 0.9),
+    0 2px 8px oklch(0.99 0.01 80 / 0.75);
+}
+.light .flow-kicker::before,
+.light .flow-kicker::after {
+  content: "◆";
+  font-size: 0.5rem;
+  color: oklch(0.5 0.13 82);
+  margin: 0 0.9em;
+  vertical-align: middle;
+}
+
+/* Headline — engraved bronze→burgundy ingot gradient with ivory halo.
+   Replaces the earlier flat espresso light override (must kill the
+   old text-shadow since the text is now gradient-clipped). */
+.light .hey-gallery-headline {
+  background: linear-gradient(115deg,
+    oklch(0.44 0.12 55) 0%,
+    oklch(0.36 0.1 30) 38%,
+    oklch(0.42 0.12 60) 68%,
+    oklch(0.34 0.09 18) 100%);
+  -webkit-background-clip: text;
+            background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  filter:
+    drop-shadow(0 1px 1.5px oklch(0.99 0.008 80 / 0.95))
+    drop-shadow(0 3px 10px oklch(0.99 0.01 80 / 0.8))
+    drop-shadow(0 8px 26px oklch(0.55 0.1 60 / 0.35));
+}
+
+/* Subtext — bolder tracking + deep bronze with ivory glow */
+.light .hey-gallery-subtext {
+  color: oklch(0.36 0.09 40);
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  text-shadow:
+    0 1px 2px oklch(0.99 0.008 80 / 0.92),
+    0 2px 8px oklch(0.99 0.01 80 / 0.75);
+}
+
+/* Divider — gold → garnet → gold jewel line for the showcase */
+.light [data-tone="flow"] .divider-gold {
+  background: linear-gradient(90deg,
+    transparent 0%,
+    oklch(0.5 0.13 82 / 0.7) 18%,
+    oklch(0.46 0.13 22 / 0.95) 50%,
+    oklch(0.5 0.13 82 / 0.7) 82%,
+    transparent 100%);
+  height: 2px;
+  border-radius: 999px;
+}
+
+/* Scrim — richer champagne halo (slightly stronger + warmer than the
+   default top-level rule so the new gradient headline stays crisp). */
+.light [data-tone="flow"] .gallery-scrim {
+  background:
+    radial-gradient(closest-side at 50% 50%,
+      oklch(0.985 0.014 78 / 0.96) 0%,
+      oklch(0.98 0.018 76 / 0.85) 40%,
+      oklch(0.97 0.024 70 / 0.45) 62%,
+      transparent 80%) !important;
+}
+/* atelier-clair-marker-v1 */
+
+/* ═══ BOLD DISPLAY TYPOGRAPHY (light mode) ═══
+   Serif display headings set to font-normal/font-light look thin on
+   bright grounds. In light mode they render at 500 weight — clearly
+   bold and readable — while dark mode keeps its airy couture weight.
+   Scoped to the exact class pair so font-bold headings are untouched. */
+.light .font-display.font-normal,
+.light .font-display.font-light {
+  font-weight: 500;
+}
+
+/* Hero ground — richer champagne wash (the ivory lux layers, dotgrid
+   and bronze waves paint above it for depth). */
+.light [data-tone="hero"] {
+  background:
+    radial-gradient(90% 70% at 50% 0%, oklch(0.74 0.1 82 / 0.22) 0%, transparent 55%),
+    radial-gradient(60% 40% at 12% 92%, oklch(0.68 0.09 60 / 0.12) 0%, transparent 50%),
+    linear-gradient(180deg, oklch(0.962 0.02 82) 0%, oklch(0.952 0.026 78) 55%, oklch(0.958 0.022 80) 100%);
+}
+/* atelier-clair-bold-marker-v1 */
+
+/* ═══ FAINT-TEXT CLEANUP (light mode) ═══
+   Tailwind opacity-modified muted utilities (text-muted-foreground/70
+   etc.) and opacity-80 eyebrows were tuned for dark grounds; on bright
+   ivory they read as ghost text. In light mode they render at full
+   strength — bold and clearly visible, per the brief. */
+.light .text-muted-foreground\/70,
+.light .text-muted-foreground\/60,
+.light .text-muted-foreground\/80 {
+  color: oklch(0.37 0.032 58 / 0.92);
+}
+.light .eyebrow-luxe.opacity-80 {
+  opacity: 1;
+}
+/* atelier-clair-ghostfix-v1 */
+
+/* ═══ FAINT DECORATIVE LABELS (light mode) ═══
+   Corner mono labels + micro captions use gold/bronze/muted at 40-60%
+   opacity — perfect as watermarks on dark, ghost-invisible on ivory.
+   Light mode lifts them to firmly readable levels. */
+.light .text-bronze\/45,
+.light .text-bronze\/40,
+.light .text-bronze\/50 {
+  color: oklch(0.42 0.11 50 / 0.8);
+}
+.light .text-muted-foreground\/40,
+.light .text-muted-foreground\/30,
+.light .text-muted-foreground\/50 {
+  color: oklch(0.4 0.03 58 / 0.72);
+}
+.light .text-gold\/60,
+.light .text-gold\/55 {
+  color: oklch(0.48 0.14 82 / 0.9);
+}
+.light .text-gold\/75,
+.light .text-gold\/70 {
+  color: oklch(0.48 0.14 82);
+}
+.light .text-champagne\/55,
+.light .text-champagne\/60 {
+  color: oklch(0.46 0.09 78 / 0.92);
+}
+.light .text-champagne\/70,
+.light .text-champagne\/75,
+.light .text-champagne\/80 {
+  color: oklch(0.46 0.09 78);
+}
+/* atelier-clair-faintfix-v1 */
+
+/* ═══════════════════════════════════════════════════════════════════
+ * CONTACT DOCK — the floating direct-contact card (ContactDock.tsx)
+ * ═══════════════════════════════════════════════════════════════════
+ * The bottom-right button opens a jewel card listing every direct
+ * line — phones, location, socials, email. Each tile carries its own
+ * jewel accent (var --cfx) and navigates on tap.
+ *
+ * The card is deliberately TWO DIFFERENT SKINS:
+ *   • Dark  — obsidian silk + gold/champagne/bronze metal parade
+ *             crown bar, warm gold blooms, engraved metal seal.
+ *   • Light — cream silk weave + jewel-parade crown bar (emerald,
+ *             gold, garnet, plum, sapphire), pastel jewel blooms,
+ *             deep-jewel typography.
+ * Both share the same structure: crown bar (::before), silk texture
+ * background, film grain (via the .grain class), jewel-tinted tiles.
+ */
+
+/* ── Jewel accent variables (theme-aware) ── */
+.contact-dock {
+  --cfx-gold: oklch(0.84 0.15 84);
+  --cfx-emerald: oklch(0.72 0.1 155);
+  --cfx-garnet: oklch(0.68 0.14 22);
+  --cfx-rose: oklch(0.75 0.1 30);
+  --cfx-teal: oklch(0.7 0.1 172);
+  --cfx-plum: oklch(0.72 0.11 345);
+  --cfx-sapphire: oklch(0.68 0.12 250);
+  --cfx-amber: oklch(0.82 0.13 70);
+}
+
+/* ── DARK skin — obsidian silk + metal parade ── */
+.contact-dock {
+  background:
+    radial-gradient(120% 70% at 82% -12%, oklch(0.46 0.09 60 / 0.3) 0%, transparent 58%),
+    radial-gradient(90% 60% at -5% 112%, oklch(0.5 0.11 30 / 0.24) 0%, transparent 52%),
+    radial-gradient(60% 40% at 50% 55%, oklch(0.78 0.15 84 / 0.07) 0%, transparent 60%),
+    repeating-linear-gradient(115deg, oklch(1 0 0 / 0.016) 0 2px, transparent 2px 7px),
+    linear-gradient(180deg, oklch(0.18 0.016 55) 0%, oklch(0.145 0.014 55) 100%);
+  border: 1px solid oklch(0.78 0.15 84 / 0.38);
+  box-shadow:
+    inset 0 1px 0 oklch(0.98 0.01 78 / 0.14),
+    inset 0 0 0 1px oklch(0.78 0.15 84 / 0.08),
+    0 30px 60px -20px oklch(0 0 0 / 0.75),
+    0 18px 50px -18px oklch(0.78 0.15 70 / 0.4);
+}
+/* Crown bar — champagne→gold→bronze→silver metal parade */
+.contact-dock::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 3px;
+  border-radius: 999px;
+  z-index: 5;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    oklch(0.9 0.015 250 / 0.7) 12%,
+    oklch(0.96 0.06 88) 30%,
+    oklch(0.84 0.15 84) 50%,
+    oklch(0.72 0.13 55) 68%,
+    oklch(0.9 0.015 250 / 0.7) 86%,
+    transparent 100%);
+  box-shadow: 0 1px 8px oklch(0.78 0.15 84 / 0.5);
+}
+/* Header band + seal */
+.contact-dock-head {
+  background: linear-gradient(180deg, oklch(0.78 0.15 84 / 0.1), transparent);
+}
+.contact-dock-seal {
+  border: 1px solid oklch(0.78 0.15 84 / 0.5);
+  background: radial-gradient(circle at 35% 30%, oklch(0.9 0.07 88), oklch(0.72 0.15 84) 75%);
+  color: oklch(0.15 0.02 55);
+  box-shadow:
+    inset 0 1px 0 oklch(0.98 0.01 78 / 0.55),
+    0 0 16px -2px oklch(0.78 0.15 84 / 0.55);
+}
+.contact-dock-eyebrow { color: oklch(0.85 0.11 84); }
+.contact-dock-hours {
+  color: oklch(0.86 0.1 84);
+  border: 1px solid oklch(0.78 0.15 84 / 0.35);
+  background: oklch(0.78 0.15 84 / 0.08);
+}
+/* Tiles */
+.contact-dock-tile {
+  --cfx: var(--cfx-gold);
+  border: 1px solid color-mix(in oklab, var(--cfx) 42%, transparent);
+  background:
+    linear-gradient(120deg, color-mix(in oklab, var(--cfx) 12%, transparent), transparent 55%),
+    oklch(0.2 0.015 55 / 0.5);
+}
+.contact-dock-tile::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 20%;
+  bottom: 20%;
+  width: 3px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--cfx), color-mix(in oklab, var(--cfx) 30%, transparent));
+}
+.contact-dock-tile:hover {
+  border-color: color-mix(in oklab, var(--cfx) 78%, transparent);
+  background:
+    linear-gradient(120deg, color-mix(in oklab, var(--cfx) 22%, transparent), transparent 60%),
+    oklch(0.22 0.015 55 / 0.65);
+  box-shadow:
+    0 6px 22px -8px color-mix(in oklab, var(--cfx) 60%, transparent),
+    0 0 0 1px color-mix(in oklab, var(--cfx) 28%, transparent);
+}
+.contact-dock-chip {
+  border: 1px solid color-mix(in oklab, var(--cfx) 55%, transparent);
+  background: linear-gradient(160deg,
+    color-mix(in oklab, var(--cfx) 30%, transparent),
+    color-mix(in oklab, var(--cfx) 12%, transparent));
+  color: var(--cfx);
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.14),
+    0 0 16px -4px color-mix(in oklab, var(--cfx) 50%, transparent);
+}
+.contact-dock-label { color: oklch(0.95 0.02 80); }
+.contact-dock-detail { color: oklch(0.76 0.04 70); }
+.contact-dock-arrow {
+  border: 1px solid color-mix(in oklab, var(--cfx) 48%, transparent);
+  color: var(--cfx);
+}
+.contact-dock-foot {
+  background: linear-gradient(0deg, oklch(0.78 0.15 84 / 0.07), transparent);
+}
+
+/* ── LIGHT skin — cream silk + jewel parade ── */
+.light .contact-dock {
+  --cfx-gold: oklch(0.48 0.15 82);
+  --cfx-emerald: oklch(0.42 0.12 152);
+  --cfx-garnet: oklch(0.44 0.14 22);
+  --cfx-rose: oklch(0.46 0.11 30);
+  --cfx-teal: oklch(0.42 0.1 172);
+  --cfx-plum: oklch(0.42 0.12 345);
+  --cfx-sapphire: oklch(0.42 0.12 250);
+  --cfx-amber: oklch(0.46 0.13 70);
+  background:
+    radial-gradient(120% 70% at 85% -12%, oklch(0.6 0.12 85 / 0.18) 0%, transparent 58%),
+    radial-gradient(90% 60% at -5% 112%, oklch(0.62 0.12 345 / 0.16) 0%, transparent 52%),
+    radial-gradient(70% 45% at 50% 60%, oklch(0.88 0.06 80 / 0.5) 0%, transparent 60%),
+    repeating-linear-gradient(115deg, oklch(0.5 0.08 60 / 0.028) 0 2px, transparent 2px 7px),
+    linear-gradient(180deg, oklch(0.975 0.028 80) 0%, oklch(0.958 0.034 75) 100%);
+  border: 1px solid oklch(0.55 0.12 70 / 0.45);
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.8),
+    inset 0 0 0 1px oklch(0.55 0.12 70 / 0.12),
+    0 30px 60px -22px oklch(0.35 0.06 50 / 0.4),
+    0 14px 40px -16px oklch(0.6 0.12 60 / 0.3);
+}
+/* Crown bar — jewel parade: emerald→gold→garnet→plum→sapphire */
+.light .contact-dock::before {
+  background: linear-gradient(90deg,
+    transparent 0%,
+    var(--cfx-emerald) 12%,
+    var(--cfx-gold) 30%,
+    var(--cfx-garnet) 48%,
+    var(--cfx-plum) 62%,
+    var(--cfx-sapphire) 78%,
+    var(--cfx-gold) 90%,
+    transparent 100%);
+  box-shadow: 0 1px 8px oklch(0.6 0.12 60 / 0.35);
+}
+.light .contact-dock-head {
+  background: linear-gradient(180deg, oklch(0.55 0.13 84 / 0.12), transparent);
+}
+.light .contact-dock-seal {
+  border: 1px solid oklch(0.5 0.14 82 / 0.55);
+  background: linear-gradient(180deg, oklch(0.93 0.05 85), oklch(0.8 0.12 84));
+  color: oklch(0.21 0.028 55);
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.9),
+    0 0 14px -2px oklch(0.6 0.14 82 / 0.45);
+}
+.light .contact-dock-eyebrow { color: oklch(0.46 0.14 80); }
+.light .contact-dock-hours {
+  color: oklch(0.42 0.12 70);
+  border: 1px solid oklch(0.55 0.12 70 / 0.4);
+  background: oklch(0.55 0.12 70 / 0.1);
+}
+.light .contact-dock-tile {
+  border: 1px solid color-mix(in oklab, var(--cfx) 40%, transparent);
+  background:
+    linear-gradient(120deg, color-mix(in oklab, var(--cfx) 10%, transparent), transparent 55%),
+    oklch(0.99 0.008 80 / 0.72);
+}
+.light .contact-dock-tile:hover {
+  border-color: color-mix(in oklab, var(--cfx) 72%, transparent);
+  background:
+    linear-gradient(120deg, color-mix(in oklab, var(--cfx) 18%, transparent), transparent 60%),
+    oklch(1 0 0 / 0.9);
+  box-shadow:
+    0 6px 20px -8px color-mix(in oklab, var(--cfx) 45%, transparent),
+    0 0 0 1px color-mix(in oklab, var(--cfx) 22%, transparent);
+}
+.light .contact-dock-chip {
+  border: 1px solid color-mix(in oklab, var(--cfx) 48%, transparent);
+  background: linear-gradient(160deg,
+    color-mix(in oklab, var(--cfx) 20%, transparent),
+    color-mix(in oklab, var(--cfx) 8%, transparent));
+  color: var(--cfx);
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.65),
+    0 0 14px -4px color-mix(in oklab, var(--cfx) 40%, transparent);
+}
+.light .contact-dock-label { color: oklch(0.24 0.03 55); }
+.light .contact-dock-detail { color: oklch(0.4 0.035 58); }
+.light .contact-dock-arrow {
+  border: 1px solid color-mix(in oklab, var(--cfx) 42%, transparent);
+  color: var(--cfx);
+}
+.light .contact-dock-foot {
+  background: linear-gradient(0deg, oklch(0.55 0.13 84 / 0.09), transparent);
+}
+
+/* Loading shimmer for the dock tiles */
+@keyframes cfx-skeleton {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.95; }
+}
+.contact-dock-tile.skeleton-pulse {
+  border: 1px solid oklch(0.6 0.1 70 / 0.25);
+  background: linear-gradient(100deg, oklch(0.6 0.08 70 / 0.08), oklch(0.6 0.08 70 / 0.2));
+  animation: cfx-skeleton 1.5s ease-in-out infinite;
+}
+.contact-dock-tile.skeleton-pulse::before { display: none; }
+/* contact-dock-marker-v1 */
+
+/* contact-dock-marker-v2 — draggable button: while the ONE Direct
+ * card is open, the offers ribbon at the top-right politely steps
+ * aside so the two never fight for the same corner. The subtree
+ * pointer-events kill matters: the ribbon's inner wrapper is
+ * pointer-events-auto and would otherwise keep catching clicks
+ * over the card's close button while invisible. */
+body.contact-dock-open .offers-ribbon {
+  opacity: 0 !important;
+}
+body.contact-dock-open .offers-ribbon,
+body.contact-dock-open .offers-ribbon * {
+  pointer-events: none !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+ * ATELIER MAJESTÉ — light-mode bold-premium escalation (2026)
+ * ═══════════════════════════════════════════════════════════════════
+ * Brief: "make the white section colorings more premium, very bold,
+ * bolder colors of writings and backgrounds; add colorful things to
+ * element borders and specifics; every text boldly visible."
+ *
+ * This block ESCALATES the ATELIER CLAIR system (above) — every
+ * .light [data-tone] rule is overridden with:
+ *   • BOLDER GROUNDS — grounds drop from L≈0.95 pastel to L≈0.91-0.93
+ *     jewel-tinted silk (chroma 0.05-0.07) with stronger color blooms.
+ *   • BOLDER ACCENTS — the per-tone gold-family vars deepen to
+ *     L 0.35-0.48 at full chroma 0.13-0.17: prices, badges, icons,
+ *     headings read as rich jewels, not whispers.
+ *   • COLORFUL BORDERS — each tone re-points --border to its own
+ *     jewel tint, so EVERY hairline/separator/card edge in the
+ *     section inherits the section color; plus global boosts for
+ *     the gold-family border utilities.
+ * DARK MODE IS 100% UNTOUCHED — every selector is .light-scoped.
+ * Later-position rules override the equal-specificity CLAIR rules.
+ * ═══════════════════════════════════════════════════════════════════ */
+
+/* ── HERO — champagne ingot court ── */
+.light [data-tone="hero"] {
+  --gold: oklch(0.44 0.17 82);
+  --gold-bright: oklch(0.5 0.16 88);
+  --border: oklch(0.55 0.13 82 / 34%);
+  accent-color: var(--gold);
+  background:
+    radial-gradient(90% 70% at 50% 0%, oklch(0.78 0.12 85 / 0.42) 0%, transparent 55%),
+    radial-gradient(60% 40% at 12% 92%, oklch(0.72 0.11 60 / 0.26) 0%, transparent 50%),
+    linear-gradient(180deg, oklch(0.945 0.05 85) 0%, oklch(0.922 0.058 80) 55%, oklch(0.938 0.052 82) 100%);
+}
+
+/* ── FLOW (Our Gallery after hero) — burgundy-plum vitrine ── */
+.light [data-tone="flow"] {
+  --gold: oklch(0.4 0.15 30);
+  --gold-bright: oklch(0.46 0.14 25);
+  --champagne: oklch(0.5 0.11 20);
+  --border: oklch(0.55 0.12 30 / 34%);
+  accent-color: var(--gold);
+  background:
+    radial-gradient(120% 90% at 50% 0%, oklch(0.7 0.13 25 / 0.34) 0%, transparent 55%),
+    radial-gradient(100% 80% at 50% 100%, oklch(0.62 0.12 345 / 0.26) 0%, transparent 60%),
+    linear-gradient(180deg, oklch(0.938 0.048 75) 0%, oklch(0.915 0.062 45) 50%, oklch(0.928 0.055 30) 100%);
+}
+
+/* ── SUB-BRANDS — emerald botanical house ── */
+.light [data-tone="subbrands"] {
+  --gold: oklch(0.38 0.13 152);
+  --gold-bright: oklch(0.44 0.14 155);
+  --amber: oklch(0.4 0.11 160);
+  --champagne: oklch(0.44 0.08 145);
+  --border: oklch(0.55 0.1 152 / 32%);
+  accent-color: var(--gold);
+  background:
+    radial-gradient(90% 70% at 50% 0%, oklch(0.7 0.12 155 / 0.36) 0%, transparent 55%),
+    radial-gradient(60% 40% at 85% 90%, oklch(0.7 0.09 130 / 0.2) 0%, transparent 50%),
+    linear-gradient(180deg, oklch(0.932 0.06 150) 0%, oklch(0.915 0.068 152) 55%, oklch(0.91 0.072 155) 100%);
+}
+
+/* ── CATEGORY EXPLORER — terracotta atelier ── */
+.light [data-tone="category"] {
+  --gold: oklch(0.42 0.14 40);
+  --gold-bright: oklch(0.47 0.13 45);
+  --amber: oklch(0.45 0.12 50);
+  --champagne: oklch(0.47 0.1 55);
+  --border: oklch(0.58 0.11 40 / 32%);
+  accent-color: var(--gold);
+  background:
+    radial-gradient(90% 70% at 50% 0%, oklch(0.73 0.12 50 / 0.36) 0%, transparent 55%),
+    radial-gradient(60% 40% at 10% 95%, oklch(0.7 0.11 35 / 0.22) 0%, transparent 50%),
+    linear-gradient(180deg, oklch(0.938 0.055 50) 0%, oklch(0.918 0.062 45) 55%, oklch(0.914 0.066 40) 100%);
+}
+
+/* ── PRODUCTS — bronze foundry hall ── */
+.light [data-tone="products"] {
+  --gold: oklch(0.4 0.15 62);
+  --gold-bright: oklch(0.46 0.14 68);
+  --amber: oklch(0.42 0.13 72);
+  --champagne: oklch(0.46 0.09 68);
+  --border: oklch(0.56 0.12 62 / 32%);
+  accent-color: var(--gold);
+  background:
+    radial-gradient(90% 60% at 50% 0%, oklch(0.7 0.11 70 / 0.34) 0%, transparent 55%),
+    linear-gradient(180deg, oklch(0.932 0.055 72) 0%, oklch(0.912 0.062 68) 50%, oklch(0.922 0.058 64) 100%);
+}
+
+/* ── PRICE TICKER — copper chrome wire ── */
+.light [data-tone="ticker"] {
+  --gold: oklch(0.4 0.15 42);
+  --gold-bright: oklch(0.46 0.13 45);
+  --champagne: oklch(0.46 0.1 50);
+  --border: oklch(0.58 0.12 42 / 30%);
+  accent-color: var(--gold);
+  background:
+    radial-gradient(80% 120% at 50% 50%, oklch(0.71 0.12 45 / 0.3) 0%, transparent 60%),
+    linear-gradient(180deg, oklch(0.938 0.055 60) 0%, oklch(0.922 0.06 50) 100%);
+}
+
+/* ── FOOTPRINT (stats) — mint emerald terrace ── */
+.light [data-tone="footprint"] {
+  --gold: oklch(0.38 0.13 152);
+  --gold-bright: oklch(0.44 0.13 155);
+  --amber: oklch(0.4 0.11 160);
+  --champagne: oklch(0.44 0.08 145);
+  --border: oklch(0.55 0.1 152 / 32%);
+  accent-color: var(--gold);
+  background:
+    radial-gradient(90% 70% at 50% 0%, oklch(0.68 0.12 155 / 0.38) 0%, transparent 55%),
+    radial-gradient(50% 40% at 85% 85%, oklch(0.68 0.1 140 / 0.22) 0%, transparent 50%),
+    linear-gradient(180deg, oklch(0.928 0.06 150) 0%, oklch(0.91 0.068 152) 55%, oklch(0.902 0.075 155) 100%);
+}
+
+/* ── VIDEOS — crimson cinema house ── */
+.light [data-tone="videos"] {
+  --gold: oklch(0.4 0.15 22);
+  --gold-bright: oklch(0.46 0.14 25);
+  --amber: oklch(0.43 0.13 35);
+  --champagne: oklch(0.46 0.1 30);
+  --border: oklch(0.56 0.12 22 / 32%);
+  accent-color: var(--gold);
+  background:
+    radial-gradient(90% 70% at 50% 0%, oklch(0.69 0.13 22 / 0.34) 0%, transparent 55%),
+    radial-gradient(60% 40% at 90% 90%, oklch(0.67 0.11 12 / 0.2) 0%, transparent 50%),
+    linear-gradient(180deg, oklch(0.938 0.055 25) 0%, oklch(0.918 0.062 22) 55%, oklch(0.914 0.066 18) 100%);
+}
+
+/* ── INFO ARC — champagne gallery stage ── */
+.light [data-tone="infoarc"] {
+  --gold: oklch(0.44 0.16 82);
+  --border: oklch(0.55 0.13 82 / 30%);
+  accent-color: var(--gold);
+  background:
+    radial-gradient(90% 60% at 50% 0%, oklch(0.75 0.11 85 / 0.34) 0%, transparent 55%),
+    linear-gradient(180deg, oklch(0.942 0.05 80) 0%, oklch(0.925 0.055 78) 100%);
+}
+
+/* ── EXCHANGE — forest emerald rail ── */
+.light [data-tone="exchange"] {
+  --gold: oklch(0.35 0.11 148);
+  --gold-bright: oklch(0.41 0.12 150);
+  --amber: oklch(0.39 0.1 155);
+  --champagne: oklch(0.43 0.07 145);
+  --border: oklch(0.52 0.1 148 / 32%);
+  accent-color: var(--gold);
+  background:
+    radial-gradient(90% 70% at 50% 0%, oklch(0.64 0.11 150 / 0.38) 0%, transparent 55%),
+    linear-gradient(180deg, oklch(0.925 0.06 148) 0%, oklch(0.91 0.068 145) 55%, oklch(0.902 0.075 142) 100%);
+}
+
+/* ── GALLERY GLOBE — orchid plum conservatory ── */
+.light [data-tone="gallery"] {
+  --gold: oklch(0.38 0.13 345);
+  --gold-bright: oklch(0.44 0.13 345);
+  --amber: oklch(0.4 0.12 330);
+  --champagne: oklch(0.44 0.08 340);
+  --border: oklch(0.56 0.1 345 / 32%);
+  accent-color: var(--gold);
+  background:
+    radial-gradient(90% 70% at 50% 0%, oklch(0.7 0.12 345 / 0.34) 0%, transparent 55%),
+    radial-gradient(60% 40% at 12% 90%, oklch(0.68 0.1 330 / 0.2) 0%, transparent 50%),
+    linear-gradient(180deg, oklch(0.935 0.058 345) 0%, oklch(0.918 0.065 340) 55%, oklch(0.914 0.065 335) 100%);
+}
+
+/* ── APP INSTALL — rose-gold titanium ── */
+.light [data-tone="app"] {
+  --gold: oklch(0.42 0.13 35);
+  --gold-bright: oklch(0.47 0.13 40);
+  --amber: oklch(0.44 0.12 45);
+  --champagne: oklch(0.47 0.09 50);
+  --border: oklch(0.58 0.11 35 / 32%);
+  accent-color: var(--gold);
+  background:
+    radial-gradient(90% 70% at 50% 0%, oklch(0.73 0.11 35 / 0.34) 0%, transparent 55%),
+    linear-gradient(180deg, oklch(0.935 0.058 35) 0%, oklch(0.918 0.062 40) 55%, oklch(0.914 0.066 30) 100%);
+}
+
+/* ── YOU MIGHT LIKE — coral peach salon ── */
+.light [data-tone="yml"] {
+  --gold: oklch(0.42 0.14 45);
+  --gold-bright: oklch(0.48 0.13 50);
+  --amber: oklch(0.44 0.12 55);
+  --champagne: oklch(0.47 0.1 58);
+  --border: oklch(0.58 0.11 45 / 32%);
+  accent-color: var(--gold);
+  background:
+    radial-gradient(90% 70% at 50% 0%, oklch(0.73 0.12 50 / 0.34) 0%, transparent 55%),
+    linear-gradient(180deg, oklch(0.935 0.058 50) 0%, oklch(0.918 0.062 48) 55%, oklch(0.914 0.066 45) 100%);
+}
+
+/* ── RECENTLY VIEWED — graphite steel vault ── */
+.light [data-tone="recent"] {
+  --gold: oklch(0.38 0.02 250);
+  --gold-bright: oklch(0.44 0.02 250);
+  --amber: oklch(0.4 0.04 70);
+  --champagne: oklch(0.44 0.04 78);
+  --border: oklch(0.5 0.03 250 / 30%);
+  accent-color: var(--gold);
+  background:
+    radial-gradient(90% 60% at 50% 0%, oklch(0.7 0.02 250 / 0.26) 0%, transparent 55%),
+    linear-gradient(180deg, oklch(0.928 0.04 78) 0%, oklch(0.912 0.046 250) 100%);
+}
+
+/* ── PREMIUM INFO — champagne atelier vitrine ── */
+.light [data-tone="premium"] {
+  --gold: oklch(0.44 0.16 78);
+  --gold-bright: oklch(0.5 0.15 82);
+  --amber: oklch(0.46 0.14 70);
+  --champagne: oklch(0.48 0.09 80);
+  --border: oklch(0.56 0.12 78 / 30%);
+  accent-color: var(--gold);
+  background:
+    radial-gradient(90% 70% at 50% 0%, oklch(0.76 0.11 82 / 0.36) 0%, transparent 55%),
+    linear-gradient(180deg, oklch(0.942 0.05 82) 0%, oklch(0.925 0.055 80) 100%);
+}
+
+/* ── TRUSTED BRANDS — engraved silver pearl ── */
+.light [data-tone="brands"] {
+  --gold: oklch(0.42 0.1 70);
+  --gold-bright: oklch(0.47 0.1 75);
+  --border: oklch(0.56 0.08 70 / 30%);
+  accent-color: var(--gold);
+  background:
+    radial-gradient(80% 60% at 50% 50%, oklch(0.72 0.08 80 / 0.3) 0%, transparent 60%),
+    linear-gradient(180deg, oklch(0.938 0.045 80) 0%, oklch(0.922 0.05 78) 100%);
+}
+
+/* ── FAQ — plum reading room ── */
+.light [data-tone="faq"] {
+  --gold: oklch(0.38 0.13 345);
+  --gold-bright: oklch(0.44 0.12 345);
+  --amber: oklch(0.4 0.11 330);
+  --champagne: oklch(0.44 0.08 340);
+  --border: oklch(0.56 0.1 345 / 32%);
+  accent-color: var(--gold);
+  background:
+    radial-gradient(90% 70% at 50% 0%, oklch(0.69 0.12 345 / 0.32) 0%, transparent 55%),
+    linear-gradient(180deg, oklch(0.935 0.052 345) 0%, oklch(0.918 0.058 340) 55%, oklch(0.915 0.06 335) 100%);
+}
+
+/* ── TESTIMONIALS — rose-gold salon ── */
+.light [data-tone="testimonials"] {
+  --gold: oklch(0.41 0.12 25);
+  --gold-bright: oklch(0.47 0.12 30);
+  --amber: oklch(0.44 0.12 40);
+  --champagne: oklch(0.47 0.09 35);
+  --border: oklch(0.58 0.11 25 / 32%);
+  accent-color: var(--gold);
+  background:
+    radial-gradient(90% 70% at 50% 0%, oklch(0.72 0.11 25 / 0.34) 0%, transparent 55%),
+    linear-gradient(180deg, oklch(0.935 0.058 25) 0%, oklch(0.918 0.062 22) 55%, oklch(0.914 0.066 18) 100%);
+}
+
+/* ── PROMISE — emerald seal court ── */
+.light [data-tone="promise"] {
+  --gold: oklch(0.38 0.13 152);
+  --gold-bright: oklch(0.44 0.13 155);
+  --champagne: oklch(0.44 0.08 145);
+  --border: oklch(0.55 0.1 152 / 32%);
+  accent-color: var(--gold);
+  background:
+    radial-gradient(90% 70% at 50% 0%, oklch(0.67 0.12 155 / 0.34) 0%, transparent 55%),
+    linear-gradient(180deg, oklch(0.925 0.06 150) 0%, oklch(0.91 0.068 152) 100%);
+}
+
+/* ── CONTACT — copper sand drafting room ── */
+.light [data-tone="contact"] {
+  --gold: oklch(0.4 0.14 42);
+  --gold-bright: oklch(0.46 0.13 45);
+  --amber: oklch(0.43 0.12 55);
+  --champagne: oklch(0.47 0.09 60);
+  --border: oklch(0.58 0.11 42 / 32%);
+  accent-color: var(--gold);
+  background:
+    radial-gradient(90% 70% at 50% 0%, oklch(0.72 0.11 55 / 0.34) 0%, transparent 55%),
+    linear-gradient(180deg, oklch(0.938 0.055 65) 0%, oklch(0.92 0.06 55) 55%, oklch(0.915 0.06 45) 100%);
+}
+
+/* ── FOOTER — burgundy closing aurora ── */
+.light [data-tone="footer"] {
+  --gold: oklch(0.38 0.12 15);
+  --gold-bright: oklch(0.44 0.12 20);
+  --amber: oklch(0.4 0.11 25);
+  --champagne: oklch(0.44 0.08 30);
+  --border: oklch(0.55 0.11 15 / 32%);
+  accent-color: var(--gold);
+  background:
+    radial-gradient(90% 60% at 50% 0%, oklch(0.67 0.11 20 / 0.32) 0%, transparent 55%),
+    linear-gradient(180deg, oklch(0.925 0.055 20) 0%, oklch(0.908 0.06 15) 60%, oklch(0.902 0.065 12) 100%);
+}
+
+/* ── ScrollHeadline band — bolder silk bronze ── */
+.light .surface-bronze-glow {
+  background:
+    radial-gradient(60% 60% at 50% 50%, oklch(0.66 0.14 55 / 0.34) 0%, transparent 70%),
+    radial-gradient(40% 30% at 20% 20%, oklch(0.74 0.12 80 / 0.22) 0%, transparent 50%),
+    linear-gradient(180deg, oklch(0.932 0.055 60) 0%, oklch(0.938 0.045 75) 100%);
+}
+
+/* ═══ COLORFUL BORDER BOOSTS (light mode only) ═══
+   The gold-family border utilities are var-based, so they already
+   re-skin per section — these boosts raise their visibility so every
+   card edge reads as a colored jewel frame, bold and premium. */
+.light .border-gold\/40 { border-color: color-mix(in oklab, var(--gold) 62%, transparent); }
+.light .border-gold\/30 { border-color: color-mix(in oklab, var(--gold) 52%, transparent); }
+.light .border-gold\/25 { border-color: color-mix(in oklab, var(--gold) 45%, transparent); }
+.light .border-gold\/20 { border-color: color-mix(in oklab, var(--gold) 40%, transparent); }
+.light .border-gold\/50 { border-color: color-mix(in oklab, var(--gold) 75%, transparent); }
+.light .border-gold\/60,
+.light .border-gold\/70 { border-color: color-mix(in oklab, var(--gold) 88%, transparent); }
+.light .border-gold\/45,
+.light .border-gold\/55 { border-color: color-mix(in oklab, var(--gold) 70%, transparent); }
+
+/* ═══ GALLERY SHOWCASE GLOW — white → premium champagne-gold ═══
+   The old light-mode halo behind "Our Gallery" was near-white ivory.
+   It now glows as a rich champagne-gold bloom fading through amber
+   into garnet — premium jewelry-light, and still high-contrast under
+   the dark engraved headline. */
+.light [data-tone="flow"] .gallery-scrim {
+  background:
+    radial-gradient(closest-side at 50% 50%,
+      oklch(0.93 0.085 85 / 0.97) 0%,
+      oklch(0.9 0.09 72 / 0.92) 38%,
+      oklch(0.85 0.11 38 / 0.55) 60%,
+      oklch(0.82 0.1 25 / 0.22) 72%,
+      transparent 82%) !important;
+}
+
+/* The ambient aura behind the image layers — swap the cool silver
+   whisper for gold + garnet + plum blooms in light mode. */
+.light [data-tone="flow"] .aura-gold {
+  background:
+    radial-gradient(closest-side, oklch(0.82 0.14 84 / 0.32), transparent 72%),
+    radial-gradient(closest-side at 68% 30%, oklch(0.72 0.12 25 / 0.24), transparent 70%),
+    radial-gradient(closest-side at 30% 72%, oklch(0.62 0.13 345 / 0.22), transparent 68%);
+}
+
+/* Tile ring — pearl white hairline → warm champagne hairline */
+.light [data-tone="flow"] .flow-tile {
+  box-shadow:
+    0 0 0 1px oklch(0.95 0.06 85 / 0.95),
+    0 0 0 2px oklch(0.6 0.13 60 / 0.5),
+    0 14px 34px -14px oklch(0.32 0.05 45 / 0.42),
+    0 8px 22px -10px oklch(0.6 0.12 70 / 0.32),
+    0 4px 10px -6px oklch(0.3 0.04 30 / 0.2) !important;
+}
+
+/* Headline halo — warm champagne instead of pure white */
+.light .hey-gallery-headline {
+  filter:
+    drop-shadow(0 1px 1.5px oklch(0.96 0.04 82 / 0.95))
+    drop-shadow(0 3px 10px oklch(0.93 0.05 80 / 0.85))
+    drop-shadow(0 8px 26px oklch(0.6 0.11 60 / 0.4));
+}
+
+/* Kicker + subtext — champagne glow behind the letters */
+.light .flow-kicker {
+  text-shadow:
+    0 1px 2px oklch(0.95 0.04 82 / 0.95),
+    0 2px 8px oklch(0.93 0.05 80 / 0.8);
+}
+.light .hey-gallery-subtext {
+  text-shadow:
+    0 1px 2px oklch(0.95 0.04 82 / 0.95),
+    0 2px 8px oklch(0.93 0.05 80 / 0.8);
+}
+/* atelier-majeste-marker-v1 */
+
+/* ═══════════════════════════════════════════════════════════════════
+ * ATELIER MAJESTÉ II — bold surface tints (light mode only)
+ * ═══════════════════════════════════════════════════════════════════
+ * The sections paint a texture layer (.surface-*) ABOVE the tinted
+ * [data-tone] ground. The old light surfaces were near-opaque ivory
+ * washes (alpha 0.82) that muted the tone grounds into pastels.
+ *
+ * Here every surface gets its section's FULL bold tint (opaque jewel
+ * gradient), and the shared surface-obsidian becomes a light silk
+ * sheen so each tone's bold ground radiates through it. Result:
+ * every light section reads as a richly colored jewel-silk room.
+ * Dark mode untouched — all .light-scoped.
+ * ═══════════════════════════════════════════════════════════════════ */
+
+/* Shared obsidian surface — becomes a whisper-thin champagne sheen
+   inside tone sections so the bold per-tone grounds show through. */
+.light [data-tone] .surface-obsidian {
+  background:
+    radial-gradient(120% 80% at 50% -10%, oklch(0.88 0.1 85 / 0.34) 0%, transparent 60%),
+    radial-gradient(60% 45% at 82% 88%, oklch(0.85 0.09 70 / 0.12) 0%, transparent 55%),
+    linear-gradient(180deg, oklch(0.96 0.04 82 / 0.14) 0%, oklch(0.94 0.035 80 / 0.18) 100%);
+}
+
+/* Category explorer — terracotta pearl atelier */
+.light .surface-pearl {
+  background:
+    radial-gradient(90% 70% at 50% 0%, oklch(0.73 0.12 50 / 0.4) 0%, transparent 55%),
+    radial-gradient(60% 40% at 10% 95%, oklch(0.7 0.11 35 / 0.26) 0%, transparent 50%),
+    linear-gradient(180deg, oklch(0.938 0.055 50) 0%, oklch(0.916 0.066 42) 100%);
+}
+
+/* FAQ — plum reading room concrete */
+.light .surface-concrete {
+  background:
+    radial-gradient(90% 70% at 50% 0%, oklch(0.69 0.12 345 / 0.36) 0%, transparent 55%),
+    linear-gradient(135deg, oklch(0.935 0.052 345) 0%, oklch(0.912 0.06 335) 100%);
+}
+
+/* Footer — burgundy blush aurora */
+.light .surface-blush {
+  background:
+    radial-gradient(90% 60% at 50% 0%, oklch(0.67 0.11 20 / 0.34) 0%, transparent 55%),
+    linear-gradient(180deg, oklch(0.925 0.055 20) 0%, oklch(0.902 0.065 12) 100%);
+}
+
+/* Sub-brands — emerald botanical teal */
+.light .surface-teal {
+  background:
+    radial-gradient(90% 70% at 50% 0%, oklch(0.7 0.12 155 / 0.38) 0%, transparent 55%),
+    radial-gradient(60% 40% at 85% 90%, oklch(0.7 0.09 130 / 0.2) 0%, transparent 50%),
+    linear-gradient(180deg, oklch(0.932 0.06 150) 0%, oklch(0.908 0.072 155) 100%);
+}
+
+/* You-might-like — coral peach salon */
+.light .surface-coral {
+  background:
+    radial-gradient(90% 70% at 50% 0%, oklch(0.73 0.12 50 / 0.36) 0%, transparent 55%),
+    linear-gradient(180deg, oklch(0.935 0.058 50) 0%, oklch(0.912 0.066 45) 100%);
+}
+
+/* Products — bronze foundry architectural */
+.light .surface-architectural {
+  background:
+    radial-gradient(90% 60% at 50% 0%, oklch(0.7 0.11 70 / 0.34) 0%, transparent 55%),
+    linear-gradient(180deg, oklch(0.932 0.055 72) 0%, oklch(0.918 0.058 64) 100%);
+}
+
+/* Stats footprint — mint emerald amber */
+.light .surface-amber {
+  background:
+    radial-gradient(90% 70% at 50% 0%, oklch(0.68 0.12 155 / 0.38) 0%, transparent 55%),
+    radial-gradient(50% 40% at 85% 85%, oklch(0.68 0.1 140 / 0.22) 0%, transparent 50%),
+    linear-gradient(180deg, oklch(0.928 0.06 150) 0%, oklch(0.9 0.075 155) 100%);
+}
+
+/* ── HERO — golden champagne court escalation ──
+   The hero's own ivory lux-base veil was muting the tinted ground.
+   It now paints a rich champagne base with stronger metal glows. */
+.light .hey-hero-lux-base {
+  background: linear-gradient(180deg, oklch(0.945 0.07 85) 0%, oklch(0.925 0.085 78) 55%, oklch(0.935 0.075 82) 100%);
+  opacity: 0.85;
+}
+.light .hey-hero-lux-glow-tr {
+  background: radial-gradient(circle at 85% 15%, oklch(0.82 0.13 84 / 0.55) 0%, oklch(0.82 0.13 84 / 0.26) 30%, transparent 60%);
+  filter: blur(70px);
+  opacity: 1;
+}
+.light .hey-hero-lux-glow-bl {
+  background: radial-gradient(circle at 12% 88%, oklch(0.76 0.12 60 / 0.4) 0%, oklch(0.76 0.12 60 / 0.18) 35%, transparent 65%);
+  filter: blur(80px);
+  opacity: 1;
+}
+.light .hey-hero-lux-dotgrid {
+  background-image: radial-gradient(oklch(0.5 0.12 60 / 0.16) 1px, transparent 1px);
+}
+/* atelier-majeste-2-marker-v1 */

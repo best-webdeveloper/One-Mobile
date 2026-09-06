@@ -1,0 +1,210 @@
+{
+  "updatedColumns": 29,
+  "updatedRows": 29,
+  "staleRefs": 0,
+  "details": [
+    {
+      "table": "Product",
+      "column": "image",
+      "from": "/uploads/products/iphone-13-pro.jpg",
+      "to": "/uploads/products/iphone-13-pro.webp",
+      "changes": 1
+    },
+    {
+      "table": "Product",
+      "column": "image",
+      "from": "/uploads/products/iphone-13-promax.jpg",
+      "to": "/uploads/products/iphone-13-promax.webp",
+      "changes": 1
+    },
+    {
+      "table": "Product",
+      "column": "image",
+      "from": "/uploads/products/iphone-14-pro.jpg",
+      "to": "/uploads/products/iphone-14-pro.webp",
+      "changes": 1
+    },
+    {
+      "table": "Product",
+      "column": "image",
+      "from": "/uploads/products/iphone-16.jpg",
+      "to": "/uploads/products/iphone-16.webp",
+      "changes": 1
+    },
+    {
+      "table": "Product",
+      "column": "image",
+      "from": "/uploads/products/iphone-12-pro.jpg",
+      "to": "/uploads/products/iphone-12-pro.webp",
+      "changes": 1
+    },
+    {
+      "table": "Product",
+      "column": "image",
+      "from": "/uploads/products/iphone-13-mini.jpg",
+      "to": "/uploads/products/iphone-13-mini.webp",
+      "changes": 1
+    },
+    {
+      "table": "Product",
+      "column": "image",
+      "from": "/uploads/products/sumsung-s24-ultra.jpg",
+      "to": "/uploads/products/sumsung-s24-ultra.webp",
+      "changes": 1
+    },
+    {
+      "table": "Product",
+      "column": "image",
+      "from": "/uploads/products/sumsung-s26-ultra.jpg",
+      "to": "/uploads/products/sumsung-s26-ultra.webp",
+      "changes": 1
+    },
+    {
+      "table": "Product",
+      "column": "image",
+      "from": "/uploads/products/samsung-s25-ultra.jpg",
+      "to": "/uploads/products/samsung-s25-ultra.webp",
+      "changes": 1
+    },
+    {
+      "table": "Product",
+      "column": "image",
+      "from": "/uploads/products/samsung-s23-ultra.jpg",
+      "to": "/uploads/products/samsung-s23-ultra.webp",
+      "changes": 1
+    },
+    {
+      "table": "Product",
+      "column": "image",
+      "from": "/uploads/products/sumsung-s23-plus.jpg",
+      "to": "/uploads/products/sumsung-s23-plus.webp",
+      "changes": 1
+    },
+    {
+      "table": "Product",
+      "column": "image",
+      "from": "/uploads/products/samsung-s22-ultra.jpg",
+      "to": "/uploads/products/samsung-s22-ultra.webp",
+      "changes": 1
+    },
+    {
+      "table": "Product",
+      "column": "image",
+      "from": "/uploads/products/ps5-console.png",
+      "to": "/uploads/products/ps5-console.webp",
+      "changes": 1
+    },
+    {
+      "table": "Product",
+      "column": "image",
+      "from": "/uploads/products/ps4-console.png",
+      "to": "/uploads/products/ps4-console.webp",
+      "changes": 1
+    },
+    {
+      "table": "Product",
+      "column": "image",
+      "from": "/uploads/products/camera.png",
+      "to": "/uploads/products/camera.webp",
+      "changes": 1
+    },
+    {
+      "table": "Product",
+      "column": "image",
+      "from": "/uploads/products/accessories.png",
+      "to": "/uploads/products/accessories.webp",
+      "changes": 1
+    },
+    {
+      "table": "Video",
+      "column": "thumbnail",
+      "from": "/uploads/videos/video-1.jpg",
+      "to": "/uploads/videos/video-1.webp",
+      "changes": 1
+    },
+    {
+      "table": "Video",
+      "column": "thumbnail",
+      "from": "/uploads/videos/video-2.jpg",
+      "to": "/uploads/videos/video-2.webp",
+      "changes": 1
+    },
+    {
+      "table": "Video",
+      "column": "thumbnail",
+      "from": "/uploads/videos/video-3.jpg",
+      "to": "/uploads/videos/video-3.webp",
+      "changes": 1
+    },
+    {
+      "table": "Video",
+      "column": "thumbnail",
+      "from": "/uploads/videos/video-4.jpg",
+      "to": "/uploads/videos/video-4.webp",
+      "changes": 1
+    },
+    {
+      "table": "Video",
+      "column": "thumbnail",
+      "from": "/uploads/videos/video-5.jpg",
+      "to": "/uploads/videos/video-5.webp",
+      "changes": 1
+    },
+    {
+      "table": "GalleryImage",
+      "column": "url",
+      "from": "/uploads/gallery/gallery-1.jpg",
+      "to": "/uploads/gallery/gallery-1.webp",
+      "changes": 1
+    },
+    {
+      "table": "GalleryImage",
+      "column": "url",
+      "from": "/uploads/gallery/gallery-2.jpg",
+      "to": "/uploads/gallery/gallery-2.webp",
+      "changes": 1
+    },
+    {
+      "table": "GalleryImage",
+      "column": "url",
+      "from": "/uploads/gallery/gallery-3.jpg",
+      "to": "/uploads/gallery/gallery-3.webp",
+      "changes": 1
+    },
+    {
+      "table": "GalleryImage",
+      "column": "url",
+      "from": "/uploads/gallery/gallery-4.jpg",
+      "to": "/uploads/gallery/gallery-4.webp",
+      "changes": 1
+    },
+    {
+      "table": "GalleryImage",
+      "column": "url",
+      "from": "/uploads/gallery/gallery-5.jpg",
+      "to": "/uploads/gallery/gallery-5.webp",
+      "changes": 1
+    },
+    {
+      "table": "SubBrand",
+      "column": "imageUrl",
+      "from": "/uploads/products/iphone-13-pro.jpg",
+      "to": "/uploads/products/iphone-13-pro.webp",
+      "changes": 1
+    },
+    {
+      "table": "SubBrand",
+      "column": "imageUrl",
+      "from": "/uploads/products/sumsung-s24-ultra.jpg",
+      "to": "/uploads/products/sumsung-s24-ultra.webp",
+      "changes": 1
+    },
+    {
+      "table": "SubBrand",
+      "column": "imageUrl",
+      "from": "/uploads/products/ps5-console.png",
+      "to": "/uploads/products/ps5-console.webp",
+      "changes": 1
+    }
+  ]
+}

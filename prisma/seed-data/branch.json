@@ -1,0 +1,30 @@
+[
+  {
+    "id": "one00000700mobile00000000",
+    "name": "ONE Mobile — Alemnesh Plaza",
+    "kind": "storefront",
+    "address": "Alemnesh Plaza, Bole Medhanialem",
+    "street": "Bole Medhanialem",
+    "subCity": "Bole",
+    "city": "Addis Ababa",
+    "phones": "+251 91 973 3358, 0911 95 67 91",
+    "emails": "info@onemobileth.com",
+    "telegram": "",
+    "instagram": "onemobileth",
+    "facebook": "https://facebook.com/onemobilethio",
+    "website": "https://onemobileth.com",
+    "hours": "Mon–Sat · 8:30 — 20:00",
+    "landmark": "In front of Bole High School, near Edna Mall",
+    "services": "Phone Exchange, iPhone Sales, Samsung Sales, Accessories, Gaming Consoles, Cameras",
+    "mapLat": 9.0054,
+    "mapLng": 38.7912,
+    "mapEmbed": null,
+    "accentColor": null,
+    "managerName": null,
+    "parkingInfo": null,
+    "transportInfo": null,
+    "order": 1,
+    "createdAt": "2026-08-28T00:00:00.000Z",
+    "updatedAt": "2026-09-06T01:41:29.567Z"
+  }
+]

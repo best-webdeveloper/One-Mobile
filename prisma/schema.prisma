@@ -1,0 +1,296 @@
+// ONE Mobile — Prisma schema (PostgreSQL — production / Neon)
+//
+// Production (Vercel + Neon Postgres):
+//   • DATABASE_URL       — Neon POOLED connection string (used at runtime
+//                          by PrismaClient). Append
+//                          ?pgbouncer=true&connection_limit=1 for
+//                          serverless safety.
+//   • DIRECT_DATABASE_URL — Neon DIRECT (non-pooled) connection string,
+//                          used only during the Vercel build for
+//                          `prisma db push` (DDL over pgbouncer is
+//                          unreliable).
+//   Both are set as Vercel environment variables (see DEPLOYMENT.md).
+//   The build (vercel.json buildCommand) runs:
+//     prisma generate → prisma db push → node prisma/seed.mjs → next build
+//
+// Local development (sandbox / offline):
+//   Uses prisma/schema.sqlite.prisma instead (SQLite file at db/custom.db).
+//   `scripts/postinstall.js` picks the right schema automatically:
+//   VERCEL=1 or a postgres:// DATABASE_URL → this Postgres schema;
+//   anything else → the SQLite schema.
+//
+// All content is manageable from the admin panel (hidden footer link).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+}
+
+model Product {
+  id          String   @id @default(cuid())
+  name        String
+  brand       String?
+  category    String // mobile | computer | premium | accessory | creator | gaming
+  subBrand    String?
+  price       Float
+  oldPrice    Float?
+  currency    String   @default("ETB")
+  description String?
+  features    String? // JSON array of strings
+  image       String?
+  gallery     String? // JSON array of strings
+  inStock     Boolean  @default(true)
+  featured    Boolean  @default(false)
+  tags        String? // JSON array of strings
+  sku         String?
+  stockQty    Int?
+  rating      Float?
+  warranty    String?
+  condition   String?
+  color       String?
+  storage     String?
+  ram         String?
+  phone       String?
+  telegram    String?
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("Product")
+}
+
+model Video {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  thumbnail   String?
+  platform    String
+  externalUrl String
+  duration    String?
+  views       Int      @default(0)
+  likes       Int?
+  comments    Int?
+  shares      Int?
+  creator     String?
+  featured    Boolean  @default(false)
+  active      Boolean  @default(true)
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("Video")
+}
+
+model GalleryImage {
+  id          String   @id @default(cuid())
+  title       String?
+  url         String
+  category    String?
+  description String?
+  width       Int?
+  height      Int?
+  source      String?
+  featured    Boolean  @default(false)
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("GalleryImage")
+}
+
+model InfoCard {
+  id         String   @id @default(cuid())
+  type       String
+  title      String
+  subtitle   String?
+  body       String
+  accent     String?
+  icon       String?
+  link       String?
+  imageUrl   String?
+  buttonText String?
+  order      Int      @default(0)
+  active     Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@map("InfoCard")
+}
+
+model Timeline {
+  id          String   @id @default(cuid())
+  year        String
+  title       String
+  description String
+  highlight   String?
+  icon        String?
+  imageUrl    String?
+  stats       String? // JSON array of strings
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("Timeline")
+}
+
+model Offer {
+  id        String   @id @default(cuid())
+  title     String
+  body      String?
+  badge     String?
+  curve     Float    @default(1)
+  tilt      Float    @default(-8)
+  accent    String   @default("bronze")
+  active    Boolean  @default(true)
+  startText String?
+  endText   String?
+  productId String?
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("Offer")
+}
+
+model Branch {
+  id            String   @id @default(cuid())
+  name          String
+  kind          String
+  address       String
+  street        String?
+  subCity       String?
+  city          String   @default("Addis Ababa")
+  phones        String // JSON array of strings
+  emails        String? // JSON array of strings
+  telegram      String?
+  instagram     String?
+  facebook      String?
+  website       String?
+  hours         String?
+  landmark      String?
+  services      String? // JSON array of strings
+  mapLat        Float?
+  mapLng        Float?
+  mapEmbed      String?
+  accentColor   String?
+  managerName   String?
+  parkingInfo   String?
+  transportInfo String?
+  order         Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@map("Branch")
+}
+
+model SubBrand {
+  id          String   @id @default(cuid())
+  key         String   @unique
+  name        String
+  tagline     String?
+  description String
+  audience    String? // JSON array of strings
+  catalog     String? // JSON array of strings
+  accent      String   @default("bronze")
+  icon        String?
+  imageUrl    String?
+  priceRange  String?
+  featured    Boolean  @default(false)
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("SubBrand")
+}
+
+model Faq {
+  id        String   @id @default(cuid())
+  question  String
+  answer    String
+  category  String   @default("general")
+  helpful   Int      @default(0)
+  order     Int      @default(0)
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("Faq")
+}
+
+model Testimonial {
+  id              String   @id @default(cuid())
+  name            String
+  role            String?
+  quote           String
+  rating          Int      @default(5)
+  avatar          String?
+  location        String?
+  productPurchased String?
+  verified        Boolean  @default(true)
+  date            String?
+  order           Int      @default(0)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@map("Testimonial")
+}
+
+model Subscriber {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  active    Boolean  @default(true)
+  source    String   @default("footer")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("Subscriber")
+}
+
+model ChatMessage {
+  id        String   @id @default(cuid())
+  name      String?
+  email     String?
+  phone     String?
+  message   String
+  channel   String   @default("chat")
+  handled   Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("ChatMessage")
+}
+
+model SiteSetting {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  value     String
+  category  String   @default("general")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("SiteSetting")
+}
+
+// Direct contact entries shown in the floating ContactDock card
+// (bottom-right button). The owner adds / edits / reorders these from
+// the admin panel — every active row renders as a clickable tile that
+// redirects to its destination (tel:, mailto:, https:, maps…).
+model ContactLink {
+  id        String   @id @default(cuid())
+  label     String // Bold title, e.g. "Call the shop"
+  detail    String // Secondary line, e.g. "+251 91 973 3358"
+  href      String // Destination — tel:, mailto:, https://…
+  kind      String   @default("web") // phone | place | instagram | tiktok | facebook | youtube | email | web | telegram | whatsapp
+  accent    String   @default("gold") // gold | emerald | garnet | rose | teal | plum | sapphire | amber
+  active    Boolean  @default(true)
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("ContactLink")
+}

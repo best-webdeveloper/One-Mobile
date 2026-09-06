@@ -1,0 +1,79 @@
+[
+  {
+    "id": "one00000900mobile00000000",
+    "question": "What does ONE Mobile sell?",
+    "answer": "iPhones, Samsung Galaxy phones, mobile accessories, PS4/PS5 consoles, and cameras — plus our signature phone-exchange service.",
+    "category": "general",
+    "helpful": 0,
+    "order": 1,
+    "active": true,
+    "createdAt": "2026-08-28T00:00:00.000Z",
+    "updatedAt": "2026-08-28T00:00:00.000Z"
+  },
+  {
+    "id": "one00000901mobile00000000",
+    "question": "Where is the store located?",
+    "answer": "Alemnesh Plaza, Bole Medhanialem, Addis Ababa — in front of Bole High School, near Edna Mall.",
+    "category": "visit",
+    "helpful": 0,
+    "order": 2,
+    "active": true,
+    "createdAt": "2026-08-28T00:00:00.000Z",
+    "updatedAt": "2026-08-28T00:00:00.000Z"
+  },
+  {
+    "id": "one00000902mobile00000000",
+    "question": "How can I contact ONE Mobile?",
+    "answer": "Call +251 91 973 3358, DM @onemobileth on Instagram, or email info@onemobileth.com. Phone and Instagram DM are the fastest.",
+    "category": "contact",
+    "helpful": 0,
+    "order": 3,
+    "active": true,
+    "createdAt": "2026-08-28T00:00:00.000Z",
+    "updatedAt": "2026-08-28T00:00:00.000Z"
+  },
+  {
+    "id": "one00000903mobile00000000",
+    "question": "How does the phone exchange work?",
+    "answer": "Four steps: check the weekly price post → call for your trade-in valuation → visit the store → pay the difference and leave with your new phone the same day.",
+    "category": "service",
+    "helpful": 0,
+    "order": 4,
+    "active": true,
+    "createdAt": "2026-08-28T00:00:00.000Z",
+    "updatedAt": "2026-08-28T00:00:00.000Z"
+  },
+  {
+    "id": "one00000904mobile00000000",
+    "question": "Are prices published?",
+    "answer": "Yes. A Weekly Price Update posts current iPhone and Samsung prices on Facebook and Instagram — plus a New Deal Every Day and time-limited discount weeks.",
+    "category": "pricing",
+    "helpful": 0,
+    "order": 5,
+    "active": true,
+    "createdAt": "2026-08-28T00:00:00.000Z",
+    "updatedAt": "2026-08-28T00:00:00.000Z"
+  },
+  {
+    "id": "one00000905mobile00000000",
+    "question": "Which social platforms is ONE Mobile on?",
+    "answer": "TikTok @onemobile77 (255K followers), Instagram @onemobileth (58K), Facebook, and YouTube — over 313K followers combined.",
+    "category": "social",
+    "helpful": 0,
+    "order": 6,
+    "active": true,
+    "createdAt": "2026-08-28T00:00:00.000Z",
+    "updatedAt": "2026-08-28T00:00:00.000Z"
+  },
+  {
+    "id": "one00000906mobile00000000",
+    "question": "What makes ONE Mobile different?",
+    "answer": "Public weekly pricing, a same-day exchange program, and Ethiopia's biggest phone-retail TikTok audience — all under the 100% Trusted promise.",
+    "category": "general",
+    "helpful": 0,
+    "order": 7,
+    "active": true,
+    "createdAt": "2026-08-28T00:00:00.000Z",
+    "updatedAt": "2026-08-28T00:00:00.000Z"
+  }
+]

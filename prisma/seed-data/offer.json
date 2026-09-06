@@ -1,0 +1,50 @@
+[
+  {
+    "id": "one00000600mobile00000000",
+    "title": "iPhone 13 mini — 45,000 ETB",
+    "body": "The compact flagship, this week's published price.",
+    "badge": "Weekly",
+    "curve": 1.1,
+    "tilt": -9,
+    "accent": "bronze",
+    "active": true,
+    "startText": null,
+    "endText": null,
+    "productId": null,
+    "order": 1,
+    "createdAt": "2026-08-28T00:00:00.000Z",
+    "updatedAt": "2026-08-28T00:00:00.000Z"
+  },
+  {
+    "id": "one00000601mobile00000000",
+    "title": "New Deal Every Day",
+    "body": "Fresh offers drop daily — follow to catch them.",
+    "badge": "Daily",
+    "curve": 0.8,
+    "tilt": 7,
+    "accent": "ivory",
+    "active": true,
+    "startText": null,
+    "endText": null,
+    "productId": null,
+    "order": 2,
+    "createdAt": "2026-08-28T00:00:00.000Z",
+    "updatedAt": "2026-08-28T00:00:00.000Z"
+  },
+  {
+    "id": "one00000602mobile00000000",
+    "title": "Trade Up Today",
+    "body": "Exchange your phone, walk out upgraded same day.",
+    "badge": "Exchange",
+    "curve": 1.3,
+    "tilt": -6,
+    "accent": "bronze",
+    "active": true,
+    "startText": null,
+    "endText": null,
+    "productId": null,
+    "order": 3,
+    "createdAt": "2026-08-28T00:00:00.000Z",
+    "updatedAt": "2026-08-28T00:00:00.000Z"
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "id": "one00000300mobile00000000",
+    "title": "Your Trusted Store",
+    "url": "/uploads/gallery/gallery-1.webp",
+    "category": "lifestyle",
+    "description": null,
+    "width": null,
+    "height": null,
+    "source": null,
+    "featured": true,
+    "order": 0,
+    "createdAt": "2026-08-28T00:00:00.000Z",
+    "updatedAt": "2026-08-28T00:00:00.000Z"
+  },
+  {
+    "id": "one00000301mobile00000000",
+    "title": "ONE Mobile Storefront",
+    "url": "/uploads/gallery/gallery-2.webp",
+    "category": "store",
+    "description": null,
+    "width": null,
+    "height": null,
+    "source": null,
+    "featured": true,
+    "order": 1,
+    "createdAt": "2026-08-28T00:00:00.000Z",
+    "updatedAt": "2026-08-28T00:00:00.000Z"
+  },
+  {
+    "id": "one00000302mobile00000000",
+    "title": "Latest Arrivals",
+    "url": "/uploads/gallery/gallery-3.webp",
+    "category": "product",
+    "description": null,
+    "width": null,
+    "height": null,
+    "source": null,
+    "featured": true,
+    "order": 2,
+    "createdAt": "2026-08-28T00:00:00.000Z",
+    "updatedAt": "2026-08-28T00:00:00.000Z"
+  },
+  {
+    "id": "one00000303mobile00000000",
+    "title": "Weekly Prices",
+    "url": "/uploads/gallery/gallery-4.webp",
+    "category": "product",
+    "description": null,
+    "width": null,
+    "height": null,
+    "source": null,
+    "featured": false,
+    "order": 3,
+    "createdAt": "2026-08-28T00:00:00.000Z",
+    "updatedAt": "2026-08-28T00:00:00.000Z"
+  },
+  {
+    "id": "one00000304mobile00000000",
+    "title": "New Deals",
+    "url": "/uploads/gallery/gallery-5.webp",
+    "category": "product",
+    "description": null,
+    "width": null,
+    "height": null,
+    "source": null,
+    "featured": false,
+    "order": 4,
+    "createdAt": "2026-08-28T00:00:00.000Z",
+    "updatedAt": "2026-08-28T00:00:00.000Z"
+  }
+]

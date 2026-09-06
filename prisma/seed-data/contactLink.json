@@ -1,0 +1,98 @@
+[
+  {
+    "id": "cmtpi4enw0000q5g9crm2nhno",
+    "label": "Call the shop",
+    "detail": "+251 91 973 3358",
+    "href": "tel:+251919733358",
+    "kind": "phone",
+    "accent": "emerald",
+    "active": true,
+    "order": 0,
+    "createdAt": "2026-09-06T07:39:50.972Z",
+    "updatedAt": "2026-09-06T07:39:50.972Z"
+  },
+  {
+    "id": "cmtpi4enw0001q5g9hmhaalwl",
+    "label": "Second line",
+    "detail": "0911 95 67 91",
+    "href": "tel:0911956791",
+    "kind": "phone",
+    "accent": "teal",
+    "active": true,
+    "order": 1,
+    "createdAt": "2026-09-06T07:39:50.972Z",
+    "updatedAt": "2026-09-06T07:39:50.972Z"
+  },
+  {
+    "id": "cmtpi4enw0002q5g91wkva7f2",
+    "label": "Visit the store",
+    "detail": "Alemnesh Plaza · Bole Medhanialem",
+    "href": "https://www.google.com/maps/search/?api=1&query=Alemnesh+Plaza%2C+Bole+Medhanialem%2C+Addis+Ababa%2C+Ethiopia",
+    "kind": "place",
+    "accent": "garnet",
+    "active": true,
+    "order": 2,
+    "createdAt": "2026-09-06T07:39:50.972Z",
+    "updatedAt": "2026-09-06T07:39:50.972Z"
+  },
+  {
+    "id": "cmtpi4enw0003q5g940zd7ryo",
+    "label": "Instagram",
+    "detail": "@onemobileth",
+    "href": "https://instagram.com/onemobileth",
+    "kind": "instagram",
+    "accent": "plum",
+    "active": true,
+    "order": 3,
+    "createdAt": "2026-09-06T07:39:50.972Z",
+    "updatedAt": "2026-09-06T07:39:50.972Z"
+  },
+  {
+    "id": "cmtpi4enw0004q5g927eie4f3",
+    "label": "TikTok",
+    "detail": "@onemobile77",
+    "href": "https://tiktok.com/@onemobile77",
+    "kind": "tiktok",
+    "accent": "sapphire",
+    "active": true,
+    "order": 4,
+    "createdAt": "2026-09-06T07:39:50.972Z",
+    "updatedAt": "2026-09-06T07:39:50.972Z"
+  },
+  {
+    "id": "cmtpi4enw0005q5g9c3ecyqqm",
+    "label": "Facebook",
+    "detail": "onemobilethio",
+    "href": "https://facebook.com/onemobilethio",
+    "kind": "facebook",
+    "accent": "sapphire",
+    "active": true,
+    "order": 5,
+    "createdAt": "2026-09-06T07:39:50.972Z",
+    "updatedAt": "2026-09-06T07:39:50.972Z"
+  },
+  {
+    "id": "cmtpi4enw0006q5g9navcbbyd",
+    "label": "YouTube",
+    "detail": "@onemobileth",
+    "href": "https://youtube.com/@onemobileth",
+    "kind": "youtube",
+    "accent": "garnet",
+    "active": true,
+    "order": 6,
+    "createdAt": "2026-09-06T07:39:50.972Z",
+    "updatedAt": "2026-09-06T07:39:50.972Z"
+  },
+  {
+    "id": "cmtpi4enw0007q5g9iapq12x4",
+    "label": "Email",
+    "detail": "info@onemobileth.com",
+    "href": "mailto:info@onemobileth.com",
+    "kind": "email",
+    "accent": "gold",
+    "active": true,
+    "order": 7,
+    "createdAt": "2026-09-06T07:39:50.972Z",
+    "updatedAt": "2026-09-06T07:39:50.972Z"
+  }
+]

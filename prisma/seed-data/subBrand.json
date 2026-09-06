@@ -1,0 +1,53 @@
+[
+  {
+    "id": "one00000800mobile00000000",
+    "key": "apple",
+    "name": "Apple at ONE",
+    "tagline": "iPhone 12 mini → 17 Pro Max",
+    "description": "The full iPhone journey — from compact minis to the latest Pro and Pro Max flagships. Compact and flagship models both stocked, every unit backed by the 100% Trusted promise.",
+    "audience": "Upgrade-seeking professionals and Apple loyalists",
+    "catalog": "iPhone 13 mini · 13 Pro · 13 Pro Max\niPhone 14 Pro · iPhone 16\niPhone 17 Pro & 17 Pro Max on request",
+    "accent": "bronze",
+    "icon": "smartphone",
+    "imageUrl": "/uploads/products/iphone-13-pro.webp",
+    "priceRange": "45,000 — 150,000+ ETB",
+    "featured": true,
+    "order": 1,
+    "createdAt": "2026-08-28T00:00:00.000Z",
+    "updatedAt": "2026-08-28T00:00:00.000Z"
+  },
+  {
+    "id": "one00000801mobile00000000",
+    "key": "samsung",
+    "name": "Samsung at ONE",
+    "tagline": "200MP cameras · 5500mAh batteries",
+    "description": "Galaxy smartphones from the S22 Ultra through the newest S26 Ultra — high-megapixel camera models, big batteries, and S Pen productivity.",
+    "audience": "Android power users and camera-first buyers",
+    "catalog": "Galaxy S22 / S23 / S24 / S25 / S26 Ultra\nGalaxy S23 Plus and more",
+    "accent": "ivory",
+    "icon": "camera",
+    "imageUrl": "/uploads/products/sumsung-s24-ultra.webp",
+    "priceRange": "62,000 — 170,000 ETB",
+    "featured": true,
+    "order": 2,
+    "createdAt": "2026-08-28T00:00:00.000Z",
+    "updatedAt": "2026-08-28T00:00:00.000Z"
+  },
+  {
+    "id": "one00000802mobile00000000",
+    "key": "gaming-creators",
+    "name": "Gaming & Creators",
+    "tagline": "PS4 · PS5 · Cameras · Accessories",
+    "description": "Beyond phones: PlayStation 4 and 5 consoles, standalone cameras, and the everyday accessories — cases, chargers, cables, and screen protectors.",
+    "audience": "Gamers, content creators, and everyday users",
+    "catalog": "PlayStation 4 & 5 consoles\nStandalone cameras\nCases, chargers, cables, protectors",
+    "accent": "stone",
+    "icon": "gamepad-2",
+    "imageUrl": "/uploads/products/ps5-console.webp",
+    "priceRange": "3,500 — 85,000 ETB",
+    "featured": true,
+    "order": 3,
+    "createdAt": "2026-08-28T00:00:00.000Z",
+    "updatedAt": "2026-08-28T00:00:00.000Z"
+  }
+]
